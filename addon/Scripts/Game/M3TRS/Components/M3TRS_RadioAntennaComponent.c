@@ -122,19 +122,15 @@ class M3TRS_RadioAntennaComponent : ScriptComponent
 			}
 		}
 
-		// Child entities marked as antenna model are visible only while an antenna is fitted
-		IEntity child = owner.GetChildren();
-		while (child)
-		{
-			if (child.FindComponent(M3TRS_AntennaVisualComponent))
-			{
-				if (HasAntenna())
-					child.SetFlags(EntityFlags.VISIBLE);
-				else
-					child.ClearFlags(EntityFlags.VISIBLE);
-			}
+		UpdateVisuals();
+	}
 
-			child = child.GetSibling();
-		}
+	//------------------------------------------------------------------------------------------------
+	//! Child entities marked as antenna model are visible only while an antenna is fitted
+	void UpdateVisuals()
+	{
+		IEntity owner = GetOwner();
+		if (owner)
+			M3TRS_Inventory.SetChildrenVisible(owner, M3TRS_AntennaVisualComponent, HasAntenna());
 	}
 }

@@ -1,0 +1,30 @@
+GenericEntity : "{AA14C9DE8015A9C6}Prefabs/Props/Military/Radios/M3TRS/M3TRS_Handset.et" {
+ ID "56C35004F0553EA6"
+ components {
+  SCR_EditableEntityComponent "{07C884318858A6DA}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{EB055DFD69DD6DAC}" {
+    Name "Radio Handset"
+    m_aAuthoredLabels {
+    }
+    m_aAutoLabels {
+     1 120
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D412CD8AE0F06200}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{A60F7CE0F57F3258}" {
+     m_iParentID -1
+     m_Mesh "{056642DE58F04F82}Assets/Props/Military/Radios/M3TRS_Accessories/M3TRS_Handset.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

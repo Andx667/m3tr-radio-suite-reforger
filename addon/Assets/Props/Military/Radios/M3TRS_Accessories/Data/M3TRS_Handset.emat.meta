@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{76D3148D1A081E96}Assets/Props/Military/Radios/M3TRS_Accessories/Data/M3TRS_Handset.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -41,8 +41,7 @@ class M3TRS_AttachAntennaAction : ScriptedUserAction
 		if (!antenna || !prefabData)
 			return;
 
-		InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(pUserEntity.FindComponent(InventoryStorageManagerComponent));
-		if (!inventory || !inventory.TryDeleteItem(item))
+		if (!M3TRS_Inventory.TakeFromUser(item, pUserEntity))
 			return;
 
 		m_Antenna.FitAntenna(prefabData.GetPrefabName(), antenna.GetRange());

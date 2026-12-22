@@ -1,0 +1,5 @@
+MatPBRBasic : "{AD04B939A2C3F083}Assets/_BaseMaterials/Equipment_MatPBRBasic.emat" {
+ SurfaceProperties "{5EAA7FB0A83F90CF}Common/Materials/Game/plastic.gamemat"
+ BCRMap "{4CCABC84BE9D74A8}Assets/Props/Military/Radios/M3TRS_Accessories/Data/M3TRS_Headset_BCR.edds"
+ NMOMap "{7412071667EA2636}Assets/Props/Military/Radios/M3TRS_Accessories/Data/M3TRS_Headset_NMO.edds"
+}

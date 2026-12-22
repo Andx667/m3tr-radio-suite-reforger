@@ -1,0 +1,24 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "925E41CFF2AB69CA"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "M3TR GPS Antenna"
+     Description "GPS antenna for the GPS socket of the MR3000U and MR3000H"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.2
+    }
+   }
+  }
+  MeshObject "{C072733A8E513AFA}" {
+   Object "{216295C1119907B6}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_GpsAntenna.xob"
+  }
+  RigidBody "{F59F048BC7B550AF}" {
+   ModelGeometry 1
+  }
+  M3TRS_GpsAntennaItemComponent "{0233A03146515169}" {
+  }
+ }
+}

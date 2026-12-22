@@ -69,6 +69,11 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
    m_sDefaultAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
    m_fRangeWithoutAntenna 150
   }
+  M3TRS_GpsComponent "{7056048FA938831C}" {
+   m_bBuiltIn 1
+  }
+  M3TRS_RadioBootComponent "{16135790C729115D}" {
+  }
   ActionsManagerComponent "{508AB5952B584B2E}" {
    ActionContexts {
     UserActionContext "{508AC2ABEC97066C}" {
@@ -116,6 +121,11 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      m_bTuneUp 1
     }
     SCR_RadioToggleUserAction "{5A6C68D85E74BF75}" {
+     ParentContextList {
+      "knob_toggle"
+     }
+    }
+    M3TRS_ShowGpsAction "{C46760BF2B02BA4A}" {
      ParentContextList {
       "knob_toggle"
      }

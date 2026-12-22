@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FF5705EA0EFEC374}Assets/Props/Military/Radios/M3TRS_Accessories/Data/M3TRS_HeadsetStand.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

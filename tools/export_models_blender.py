@@ -1,37 +1,87 @@
-"""Export the MR3000P models from the M3TR Radio Suite (Arma 3) Blender sources to FBX for Enfusion.
+"""Export the models from the M3TR Radio Suite (Arma 3) Blender sources to FBX for Enfusion.
 
 Run with Blender, not Python:
 
-    blender -b --factory-startup --python tools/export_models_blender.py -- <m3trs assets dir> <addon dir>
+    blender -b --factory-startup --python tools/export_models_blender.py -- <m3trs assets dir> <addon dir> [names...]
 
 <m3trs assets dir> is the Arma 3 repository's assets/ folder (entities/*.blend, textures/).
-Writes, under <addon dir>/Assets/Items/Equipment/Radios/M3TRS_MR3000P/:
+Writes every model in MODELS (or only the named ones) to <addon dir>/<folder>/<name>.fbx:
 
-- M3TRS_MR3000P.fbx          body and battery, as the radio item (no antenna)
-- M3TRS_MR3000P_Antenna.fbx  short antenna, origin at its foot: the antenna item and the
-                             antenna model on the radio
+- M3TRS_MR3000P          MR3000P body and battery, as the radio item (no antenna)
+- M3TRS_MR3000P_Antenna  short antenna, origin at its foot
+- M3TRS_M3TR             M3TR manpack: radio on its battery (no antenna), for MR3000U and MR3000H
+- M3TRS_M3TR_Antenna     whip; origin beside its foot, where it sits on the M3TR's ANT socket
+- M3TRS_M3TR_GpsAntenna  GPS antenna; origin where it sits on the M3TR's GPS socket
+- M3TRS_Handset, M3TRS_SpeakerMic, M3TRS_Headset, M3TRS_HeadsetStand  accessory props
+
+The antennas are both the antenna item and the antenna model on the radio: the prefab places
+them as child entities at the offsets this script prints.
 
 Enfusion conventions (BIKI "FBX Import"): front +Y and up +Z in Blender become Z+ and Y+ in
 Enfusion; visual meshes end in _LODx; UBX_ boxes are colliders, their "usage" custom property is
-the collision layer preset (ItemFireView for inventory items).
+the collision layer preset (BIKI "Collision Layer").
 """
 
+import math
 import os
 import sys
 
 import bpy
 from mathutils import Matrix, Vector
 
-# Part placement from the Arma 3 build script (tools/build_models.py, "mr3000p"): every
-# entity's origin is its own bottom centre, offsets in metres, Blender axes.
-BATTERY_OFFSET = Vector((-0.0053, -0.0004, 0.0))
-# Where the antenna's foot sits on the radio (TNC connector, top left seen from the front).
-# The prefab places the antenna child entity here, in Enfusion axes (x, z, y).
-ANTENNA_OFFSET = Vector((-0.0353, -0.0081, 0.1848))
+RADIOS = "Assets/Items/Equipment/Radios"
+ACCESSORIES = "Assets/Props/Military/Radios/M3TRS_Accessories"
 
-MATERIAL_NAME = "M3TRS_MR3000P"
-# Decimation ratio of LOD1 (LOD0 is the source mesh)
-LOD1_RATIO = 0.35
+# Source material -> Enfusion material slot (one .emat each, in the model's Data folder)
+MATERIALS = {
+    "HandheltRadio": "M3TRS_MR3000P",
+    "Corpus_high": "M3TRS_M3TR_Body",
+    "Radio_2": "M3TRS_M3TR_Panel",
+    "Radio_2_ON": "M3TRS_M3TR_Panel",
+    "Telephone": "M3TRS_Handset",
+    "HandRadio": "M3TRS_SpeakerMic",
+    "Headphones": "M3TRS_Headset",
+    "HeadphoneHolder": "M3TRS_HeadsetStand",
+}
+
+# Part placement from the Arma 3 build script (tools/build_models.py): every entity's origin is
+# its own bottom centre; offsets in metres, Blender axes; rotation in degrees about Z, applied
+# before the offset.
+M3TR_RADIO_ON_BATTERY = 0.1249
+# Antennas: the rotation is baked into the antenna model, the offset is where the prefab puts
+# the antenna's child entity on the radio.
+M3TR_ANTENNA_ROTATION = -96.9
+CHILD_OFFSETS = {
+    "M3TRS_MR3000P_Antenna": Vector((-0.0353, -0.0081, 0.1848)),
+    "M3TRS_M3TR_Antenna": Vector((-0.1361, 0.0187, M3TR_RADIO_ON_BATTERY + 0.3251)),
+    "M3TRS_M3TR_GpsAntenna": Vector((-0.1341, 0.0355, M3TR_RADIO_ON_BATTERY + 0.325)),
+}
+
+# name: folder, parts [(entity, offset, rotation)], LOD1 decimate ratio (None: LOD0 only),
+# collider layer preset
+MODELS = {
+    "M3TRS_MR3000P": (f"{RADIOS}/M3TRS_MR3000P", [
+        ("mr3000p_body", (0, 0, 0), 0),
+        ("mr3000p_battery", (-0.0053, -0.0004, 0), 0),
+    ], 0.35, "ItemFireView"),
+    "M3TRS_MR3000P_Antenna": (f"{RADIOS}/M3TRS_MR3000P", [
+        ("mr3000p_antenna_short", (0, 0, 0), 0),
+    ], None, "ItemFireView"),
+    "M3TRS_M3TR": (f"{RADIOS}/M3TRS_M3TR", [
+        ("m3tr_battery", (0, 0, 0), 0),
+        ("m3tr_radio", (0, 0, M3TR_RADIO_ON_BATTERY), 0),
+    ], 0.35, "ItemFireView"),
+    "M3TRS_M3TR_Antenna": (f"{RADIOS}/M3TRS_M3TR", [
+        ("m3tr_antenna_whip", (0, 0, 0), M3TR_ANTENNA_ROTATION),
+    ], None, "ItemFireView"),
+    "M3TRS_M3TR_GpsAntenna": (f"{RADIOS}/M3TRS_M3TR", [
+        ("gps_antenna", (0, 0, 0), M3TR_ANTENNA_ROTATION),
+    ], None, "ItemFireView"),
+    "M3TRS_Handset": (ACCESSORIES, [("handset", (0, 0, 0), 0)], 0.35, "PropFireView"),
+    "M3TRS_SpeakerMic": (ACCESSORIES, [("speaker_mic", (0, 0, 0), 0)], 0.35, "PropFireView"),
+    "M3TRS_Headset": (ACCESSORIES, [("headset", (0, 0, 0), 0)], 0.35, "PropFireView"),
+    "M3TRS_HeadsetStand": (ACCESSORIES, [("headset_stand", (0, 0, 0), 0)], None, "PropFireView"),
+}
 
 
 def load_objects(blend_path):
@@ -48,15 +98,15 @@ def load_objects(blend_path):
     return meshes
 
 
-def bake_world(objects, offset=Vector()):
-    """Unparent, apply the world transform plus an offset to the mesh data."""
+def bake_world(objects, placement):
+    """Unparent, apply the world transform and then the placement to the mesh data."""
     # Appended objects keep the world matrix cached in the file, which can be stale: recompute it
     bpy.context.view_layer.update()
     for obj in objects:
         world = obj.matrix_world.copy()
         obj.parent = None
         obj.data = obj.data.copy()
-        obj.data.transform(Matrix.Translation(offset) @ world)
+        obj.data.transform(placement @ world)
         obj.matrix_world = Matrix.Identity(4)
 
 
@@ -69,9 +119,16 @@ def join(objects, name):
     joined = bpy.context.view_layer.objects.active
     joined.name = name
     joined.data.name = name
+    # Materials that map to the same slot (Radio_2, Radio_2_ON) become one material
+    targets = {}
     for slot in joined.material_slots:
-        if slot.material:
-            slot.material.name = MATERIAL_NAME
+        if not slot.material:
+            continue
+        target = MATERIALS[slot.material.name.split(".")[0]]
+        if target not in targets:
+            slot.material.name = target
+            targets[target] = slot.material
+        slot.material = targets[target]
     return joined
 
 
@@ -90,7 +147,7 @@ def make_lod(source, name, ratio):
     return lod
 
 
-def make_box(name, min_corner, max_corner, usage="ItemFireView"):
+def make_box(name, min_corner, max_corner, usage):
     """UBX_ box collider spanning two corners."""
     size = Vector(max_corner) - Vector(min_corner)
     centre = (Vector(max_corner) + Vector(min_corner)) / 2
@@ -133,41 +190,37 @@ def clear_scene():
     bpy.ops.object.delete()
     for mesh in list(bpy.data.meshes):
         bpy.data.meshes.remove(mesh)
+    for material in list(bpy.data.materials):
+        bpy.data.materials.remove(material)
+
+
+def build(entities, addon_dir, name):
+    folder, parts, lod1_ratio, usage = MODELS[name]
+    clear_scene()
+    meshes = []
+    for entity, offset, rotation in parts:
+        objects = load_objects(os.path.join(entities, f"{entity}.blend"))
+        bake_world(objects, Matrix.Translation(offset) @ Matrix.Rotation(math.radians(rotation), 4, "Z"))
+        meshes += objects
+    lod0 = join(meshes, f"{name}_LOD0")
+    objects = [lod0]
+    if lod1_ratio:
+        objects.append(make_lod(lod0, f"{name}_LOD1", lod1_ratio))
+    low, high = bounds([lod0])
+    objects.append(make_box(f"UBX_{name}", low, high, usage))
+    print(f"[M3TRS] {name} bounds {tuple(round(v, 4) for v in low)} .. {tuple(round(v, 4) for v in high)}")
+    export(objects, os.path.join(addon_dir, *folder.split("/"), f"{name}.fbx"))
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
-    assets_dir, addon_dir = args[0], args[1]
+    assets_dir, addon_dir, names = args[0], args[1], args[2:] or list(MODELS)
     entities = os.path.join(assets_dir, "entities")
-    out_dir = os.path.join(addon_dir, "Assets", "Items", "Equipment", "Radios", "M3TRS_MR3000P")
-
-    clear_scene()
-
-    # Radio: body + battery, one mesh
-    body = load_objects(os.path.join(entities, "mr3000p_body.blend"))
-    bake_world(body)
-    battery = load_objects(os.path.join(entities, "mr3000p_battery.blend"))
-    bake_world(battery, BATTERY_OFFSET)
-    radio = join(body + battery, "M3TRS_MR3000P_LOD0")
-    radio_lod1 = make_lod(radio, "M3TRS_MR3000P_LOD1", LOD1_RATIO)
-    low, high = bounds([radio])
-    radio_box = make_box("UBX_M3TRS_MR3000P", low, high)
-    print(f"[M3TRS] radio bounds {tuple(round(v, 4) for v in low)} .. {tuple(round(v, 4) for v in high)}")
-    export([radio, radio_lod1, radio_box], os.path.join(out_dir, "M3TRS_MR3000P.fbx"))
-
-    clear_scene()
-
-    # Antenna: origin at its foot
-    antenna_parts = load_objects(os.path.join(entities, "mr3000p_antenna_short.blend"))
-    bake_world(antenna_parts)
-    antenna = join(antenna_parts, "M3TRS_MR3000P_Antenna_LOD0")
-    low, high = bounds([antenna])
-    antenna_box = make_box("UBX_M3TRS_MR3000P_Antenna", low, high)
-    print(f"[M3TRS] antenna bounds {tuple(round(v, 4) for v in low)} .. {tuple(round(v, 4) for v in high)}")
-    export([antenna, antenna_box], os.path.join(out_dir, "M3TRS_MR3000P_Antenna.fbx"))
-
+    for name in names:
+        build(entities, addon_dir, name)
     # Enfusion axes: x, z (up), y (forward)
-    print(f"[M3TRS] antenna child offset (Enfusion): {ANTENNA_OFFSET.x:.4f} {ANTENNA_OFFSET.z:.4f} {ANTENNA_OFFSET.y:.4f}")
+    for name, offset in CHILD_OFFSETS.items():
+        print(f"[M3TRS] {name} child offset (Enfusion): {offset.x:.4f} {offset.z:.4f} {offset.y:.4f}")
 
 
 main()

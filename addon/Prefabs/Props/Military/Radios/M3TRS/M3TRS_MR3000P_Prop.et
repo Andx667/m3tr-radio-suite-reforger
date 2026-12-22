@@ -1,0 +1,33 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "647BAE267D8265E8"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{E7E16787C385BF75}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   m_fBaseHealth 700
+   m_eMaterialSoundType BREAK_PLASTIC
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "DBC1CA4F8BD7E869"
+   components {
+    Hierarchy "{639696CA52368D92}" {
+    }
+    MeshObject "{40510A868A71D520}" {
+     Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
+    }
+   }
+   coords -0.0353 0.1848 -0.0081
+  }
+ }
+}

@@ -1,0 +1,25 @@
+GenericEntity : "{0756D4490FF6BD69}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_base.et" {
+ ID "99F45B3DC9BB17AA"
+ components {
+  BaseRadioComponent "{5A30BAE7673C63CA}" {
+   Transceivers {
+    RadioTransceiver "{DDABF7EB804FDC37}" {
+     "Min tunable frequency" 1600
+     "Max tunable frequency" 108000
+    }
+    RadioTransceiver "{44B5F7AEEB036A4B}" {
+     "Min tunable frequency" 1600
+     "Max tunable frequency" 108000
+    }
+   }
+  }
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "MR3000H"
+     Description "Manpack radio of the R&S M3TR family, HF/VHF 1.6 to 108 MHz"
+    }
+   }
+  }
+ }
+}

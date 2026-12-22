@@ -1,0 +1,30 @@
+GenericEntity : "{5E15CB2122C57976}Prefabs/Props/Military/Radios/M3TRS/M3TRS_M3TR_Prop.et" {
+ ID "F2A337E9BB279EB3"
+ components {
+  SCR_EditableEntityComponent "{C3AAC0ED2BA8C960}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{1648E4C0855F76E5}" {
+    Name "MR3000U"
+    m_aAuthoredLabels {
+    }
+    m_aAutoLabels {
+     1 120
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D92A6871A2EE3052}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{15F03497D7DEC1F6}" {
+     m_iParentID -1
+     m_Mesh "{49BC69CD6438C0C1}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

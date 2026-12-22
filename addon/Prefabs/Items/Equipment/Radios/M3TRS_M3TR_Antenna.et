@@ -1,0 +1,25 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "38CD7E0A731137B9"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "M3TR Antenna"
+     Description "Long whip antenna for the MR3000U and MR3000H"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.3
+    }
+   }
+  }
+  MeshObject "{8016089F34E0A7E4}" {
+   Object "{83013123462D7CAC}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Antenna.xob"
+  }
+  RigidBody "{610BC9C536B18838}" {
+   ModelGeometry 1
+  }
+  M3TRS_AntennaItemComponent "{550D151EE09E34DF}" {
+   m_fRange 2500
+  }
+ }
+}

@@ -1,0 +1,190 @@
+GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
+ ID "6E81805721A4B976"
+ components {
+  BaseRadioComponent "{5A30BAE7673C63CA}" {
+   "Encryption key" "chickenNuggets"
+   "Turned on" 1
+   Transceivers {
+    RadioTransceiver "{DDABF7EB804FDC37}" {
+     ChannelFrequency 48000
+     "Transmitting Range" 2500
+     "Min tunable frequency" 25000
+     "Max tunable frequency" 512000
+     "Frequency resolution" 200
+    }
+    RadioTransceiver "{44B5F7AEEB036A4B}" {
+     ChannelFrequency 56000
+     "Transmitting Range" 2500
+     "Min tunable frequency" 25000
+     "Max tunable frequency" 512000
+     "Frequency resolution" 200
+    }
+   }
+  }
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "M3TR"
+     Description "Manpack radio of the R&S M3TR family"
+     Icon "{CF038C42DC15871B}UI/Textures/VON/ANPRC77-100px_UI.edds"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 6
+     SizeSetupStrategy Manual
+     ItemDimensions 25 25 25
+     ItemVolume 10000
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{0D8ED82D42C479E6}" {
+      CameraPreset Front
+      CameraOrbitAngles 15 -25 0
+      CameraDistanceToItem 2.2
+      CameraOffset 0 -0.05 0
+      FOV 12
+     }
+     SCR_VONPreviewAttributes "{51D6A948C3308BBE}" {
+      CameraOrbitAngles -20 200 0
+      CameraDistanceToItem 1.4
+      FOV 40
+     }
+    }
+    m_Size SLOT_2x2
+    m_SlotType SLOT_BACKPACK
+   }
+  }
+  MeshObject "{5A30BAE7673C63D1}" {
+   Object "{49BC69CD6438C0C1}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR.xob"
+  }
+  RigidBody "{5A30BAE7673C63D3}" {
+   ModelGeometry 1
+  }
+  SCR_RadioComponent "{5A30BAE7673C63D4}" {
+   m_bCanBeHeld 0
+   m_iRadioCategory MANPACK
+   m_iRadioType ANPRC77
+  }
+  BaseLoadoutClothComponent "{8CED82254B885477}" {
+   AreaType LoadoutBackpackArea "{7DA437CC43D4FFE8}" {
+   }
+   WornModel "{BA5D2EE89E84BDA3}Assets/Items/Equipment/Radios/Radio_ANPRC77/Radio_ANPRC77_01.xob"
+   ItemModel "{49BC69CD6438C0C1}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR.xob"
+   VisibleInVehicle 0
+   DepthBack 0.025
+   OffsetShoulderLeft -0.1
+   OffsetShoulderRight 0.1
+  }
+  M3TRS_RadioAntennaComponent "{1A6E33AFBBFE4B8F}" {
+   m_sDefaultAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
+   m_fRangeWithoutAntenna 150
+  }
+  M3TRS_GpsComponent "{3C007C31FD909C0E}" {
+  }
+  M3TRS_RadioBootComponent "{1E3CCF34E4A16E04}" {
+  }
+  M3TRS_HideAttachmentsInSlotComponent "{959EB574D22D094C}" {
+  }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   ActionContexts {
+    UserActionContext "{508AC2ABEC97066C}" {
+     Position PointInfo "{ACDA825C76D38CF5}" {
+      Offset 0 0.25 0
+     }
+     Radius 0.3
+    }
+    UserActionContext "{735E340764A11F80}" {
+     ContextName "m3trs_panel"
+     Position PointInfo "{992BF801382EF3A8}" {
+      Offset 0.03 0.5 0
+     }
+     Radius 0.15
+    }
+    UserActionContext "{6ECC6A1DC606B622}" {
+     ContextName "m3trs_antenna"
+     Position PointInfo "{86AAB8FE4E1B1438}" {
+      Offset -0.135 0.46 0.027
+     }
+     Radius 0.08
+    }
+   }
+   additionalActions {
+    SCR_EquipClothAction "{553AEBE8F3B60801}" : "{83B98F1A96591AC6}Prefabs/Characters/Core/Actions/EquipClothAction.conf" {
+    }
+    SCR_RadioToggleUserAction "{9BCD02796F2E9244}" {
+     ParentContextList {
+      "m3trs_panel"
+     }
+    }
+    SCR_RadioTuningUserAction "{3B06623B77BA2FBB}" {
+     ParentContextList {
+      "m3trs_panel"
+     }
+     UIInfo UIInfo "{FD9FF02E3055A5D9}" {
+     }
+    }
+    SCR_RadioTuningUserAction "{87D4F4C42F6A9518}" {
+     ParentContextList {
+      "m3trs_panel"
+     }
+     UIInfo UIInfo "{388098C874BA8B6E}" {
+     }
+     m_bTuneUp 1
+    }
+    M3TRS_ShowGpsAction "{C3DDF9E53FE8B905}" {
+     ParentContextList {
+      "m3trs_panel"
+     }
+    }
+    M3TRS_RemoveAntennaAction "{0C5C465DC9F9C83E}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+    M3TRS_AttachAntennaAction "{731245A32D87C1C8}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+    M3TRS_RemoveGpsAntennaAction "{B7783E1853D2A69F}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+    M3TRS_AttachGpsAntennaAction "{163C7ED6780A6F33}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "AC07C8A18A94B2C6"
+   components {
+    Hierarchy "{38B29F747814F275}" {
+    }
+    MeshObject "{8D608677AC8DC59A}" {
+     Object "{83013123462D7CAC}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Antenna.xob"
+    }
+    M3TRS_AntennaVisualComponent "{9B215B02B2EEE921}" {
+    }
+   }
+   coords -0.1361 0.45 0.0187
+  }
+ }
+ {
+  GenericEntity {
+   ID "21DE58183C4D9A75"
+   components {
+    Hierarchy "{98FAE442728D5F83}" {
+    }
+    MeshObject "{EF467CD3F61ACC96}" {
+     Object "{216295C1119907B6}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_GpsAntenna.xob"
+    }
+    M3TRS_GpsAntennaVisualComponent "{7912EB8F1579E774}" {
+    }
+   }
+   coords -0.1341 0.4499 0.0355
+  }
+ }
+}

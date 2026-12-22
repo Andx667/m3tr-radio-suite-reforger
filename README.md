@@ -2,23 +2,29 @@
 
 The R&S M3TR radio family for Arma Reforger, ported from the [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite) for Arma 3 and ACRE2.
 
-> **Status: early port, not released.** First item: the **MR3000P** handheld, running on Reforger's own radio system. Nothing has been tested in game yet.
+> **Status: early port, not released.** The **MR3000P** handheld and the **MR3000U** and **MR3000H** manpacks, running on Reforger's own radio system. Nothing has been tested in game yet.
 
 ## Features
 
-- **MR3000P** handheld radio: VHF 25 to 146 MHz, one channel, about 1.5 km range
+- **MR3000P** handheld radio: VHF 25 to 146 MHz, one channel, about 1.5 km range, GPS built in
+- **MR3000U** (VHF/UHF 25 to 512 MHz) and **MR3000H** (HF/VHF 1.6 to 108 MHz) manpack radios: worn as a backpack, two channels, about 2.5 km range
 - Works with the vanilla radios: same controls (VoN menu, tuning and on/off on the radio), and players with a vanilla US radio hear it on the same frequency
-- **Removable antenna**: without it the radio reaches only 150 m. Taking it off puts it in your inventory; fitting it takes it from there. Look at the antenna to get the actions
+- **Removable antennas**: without one a radio reaches only 150 m. Taking it off puts it in your inventory; fitting it takes it from there. Look at the antenna socket to get the actions. The antenna sets the range, so the long M3TR antenna also gives an MR3000P 2.5 km
+- **GPS**: *Show GPS position* on the radio shows its grid and altitude. The manpacks need the M3TR GPS antenna plugged in (radios come without one)
+- **Boot time**: a radio switched on sends and receives after 3 seconds
+- **Game Master props**: MR3000P and MR3000U props (decoration, not working radios), radio handset, speaker microphone, headset and headset stand
 
 ## Notes
 
 - The radio uses the US encryption key, so it talks to US radios (AN/PRC-68, AN/PRC-77) only.
 - The frequency steps by 200 kHz like the vanilla radios. The real radio's 25 kHz steps come with the radio window.
+- Worn on the back, the manpacks still show the vanilla AN/PRC-77 model: the M3TR model needs to be rigged to the character first.
+- The working radios aren't in the Arsenal yet.
 - No dependencies other than the base game.
 
 ## Credits
 
-Radio and antenna models and textures: [R&S Military radio](https://sketchfab.com/3d-models/rs-military-radio-e47a8919a7ae432eb91cc744a287e9f8) by ~D-Try~, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Radio, antenna and accessory models and textures: [R&S Military radio](https://sketchfab.com/3d-models/rs-military-radio-e47a8919a7ae432eb91cc744a287e9f8) by ~D-Try~, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## License
 

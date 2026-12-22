@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7E21723AA32BC184}Assets/Items/Equipment/Radios/M3TRS_M3TR/Data/M3TRS_M3TR_Body.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

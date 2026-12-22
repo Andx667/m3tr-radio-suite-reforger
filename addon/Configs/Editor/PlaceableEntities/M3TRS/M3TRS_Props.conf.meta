@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2196BA88A2B39299}Configs/Editor/PlaceableEntities/M3TRS/M3TRS_Props.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

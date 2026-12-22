@@ -1,0 +1,30 @@
+GenericEntity : "{562DBCCC3BE458AA}Prefabs/Props/Military/Radios/M3TRS/M3TRS_HeadsetStand.et" {
+ ID "73704D18B81C180D"
+ components {
+  SCR_EditableEntityComponent "{7FEB17870F4458EE}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5F3DA5761760CC95}" {
+    Name "Headset Stand"
+    m_aAuthoredLabels {
+    }
+    m_aAutoLabels {
+     1 120
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D71EAC600319E185}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{D492F9795BD3F856}" {
+     m_iParentID -1
+     m_Mesh "{A15E2F2A3CABF133}Assets/Props/Military/Radios/M3TRS_Accessories/M3TRS_HeadsetStand.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

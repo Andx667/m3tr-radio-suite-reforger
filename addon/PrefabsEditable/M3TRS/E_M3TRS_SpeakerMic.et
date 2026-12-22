@@ -1,0 +1,30 @@
+GenericEntity : "{97F4EB789A3176B1}Prefabs/Props/Military/Radios/M3TRS/M3TRS_SpeakerMic.et" {
+ ID "A68243DBC360DD78"
+ components {
+  SCR_EditableEntityComponent "{2B5368BB0F09F52B}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{D52A5343C8622BC9}" {
+    Name "Speaker Microphone"
+    m_aAuthoredLabels {
+    }
+    m_aAutoLabels {
+     1 120
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{AA87BC99B0FB3C09}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{EBA0730289F5FA7B}" {
+     m_iParentID -1
+     m_Mesh "{D1F4A0EF5C0B6E5D}Assets/Props/Military/Radios/M3TRS_Accessories/M3TRS_SpeakerMic.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}
