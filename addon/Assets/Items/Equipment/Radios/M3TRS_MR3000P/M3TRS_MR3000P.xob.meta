@@ -7,6 +7,10 @@ MetaFileClass {
      SourceMaterial "M3TRS_MR3000P"
      AssignedMaterial "{8FF37F8571913BD6}Assets/Items/Equipment/Radios/M3TRS_MR3000P/Data/M3TRS_MR3000P.emat"
     }
+    MaterialAssignClass "{6B2CEEC15B02F906}" {
+     SourceMaterial "M3TRS_MR3000P_Display"
+     AssignedMaterial "{21747BDE6EDDD65F}Assets/Items/Equipment/Radios/M3TRS_MR3000P/Data/M3TRS_MR3000P_Display.emat"
+    }
    }
    MeshParams {
     MeshParam M3TRS_MR3000P {

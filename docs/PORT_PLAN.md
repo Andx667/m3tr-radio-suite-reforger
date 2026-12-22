@@ -22,13 +22,13 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 | Boot delay after switching on | The server switches a radio that was switched on off again, and back on after 3 s | S | Written, untested |
 | GPS page | Owner's position as a grid; for now a *Show GPS position* action with a hint, later on the radio's display | S | Written, untested |
 | Props and accessories | Static props (radio props without function, accessories) with `SCR_EditableEntityComponent`; their registry is appended to Game Master's edit mode by a modded `SCR_PlacingEditorComponentClass` | S | Written, untested |
-| 16 channels, presets per side | Channel table on the radio (replicated channel index), `SetTransceiverFrequency`; presets per faction from the mission header; channel actions next to the vanilla tuning actions; channel name in the VoN menu by modding `SCR_VONEntryRadio` | M | Not started |
+| 16 channels, presets per side | Channel table on the radio (replicated channel index), `SetTransceiverFrequency`; presets per faction from the mission header; channel actions next to the vanilla tuning actions; channel name in the VoN menu by modding `SCR_VONEntryRadio` | M | Deferred: frequency is changed directly (tune actions, VoN menu) |
 | CTCSS tone | Tone off: faction key (talks to vanilla radios). Tone set: key `M3TRS_CTCSS_<tone>`. Unlike ACRE2 it works both ways: without the tone you don't hear them either. The key is per radio, so on the manpacks both transceivers share it | M | Not started |
 | Batteries that drain | Battery items with their charge (`M3TRS_BatteryItemComponent`, not stackable); `M3TRS_RadioBatteryComponent` on the radio: the server drains every 5 s while on, switches off when empty, refuses power without charge; transmit time reported by the sender's player controller (RPC, once a second). Opt-in in the mission header | M | Written, untested; battery stays visible on the radio models |
 | RX-only position | Mod `SCR_VONController.ActivateVON` to refuse a radio set to RX. Client side only: there is no server check of who may transmit | M | Not started |
 | LINK page: signal and last heard | Signal from `SCR_VoNComponent.OnReceive` (`quality`, on the receiving client). Last heard: at the start of a transmission the server sends a `ScriptedRadioMessage` with the sender's grid on the same transceiver; its `OnDelivery` runs on the server for every radio in range with the same key and frequency, and stores the grid on that radio. Transmissions without the message show FROM NO GPS | M | Not started |
-| Radio window: knobs, keys, LCD | Own menu (layout with image and button widgets, text for the LCD), opened by an action on the radio; every change goes to the server by RPC | L | Not started |
-| FREQ and TONE typed on the keypad | Part of the radio window | (L) | Not started |
+| Radio window: knobs, keys, LCD | Not a window: a live display on the model (render target, as vanilla's ballistic table: `RTTextureWidget.SetRenderTarget`, material with `$rendertarget`), keys as action contexts on the model, knobs optionally as procedural animation | M | MR3000P home screen written, untested |
+| FREQ and TONE typed on the keypad | Digit-key actions on the model's keypad, or stepping with the tune actions | (M) | Not started |
 | Vehicle racks (50 W) | Radio component with a `RadioTransceiver` on the vehicle (vanilla vehicles only have an `IntercomTransceiver`). The VoN menu only lists carried radios (`SCR_GadgetManagerComponent`), so entering a seat has to add the vehicle's radio: mod the gadget manager or the VoN controller. Mounting a carried radio into the rack moves its channel, tone and battery onto the vehicle's radio. Charging in the rack follows from batteries | L | Not started |
 | Radio station | Placeable prefab with the same radio as a rack, used by players within 10 m: same VoN menu work as the racks | M after racks | Not started |
 | Ground spike and SATCOM antennas | Range is counted from the transmitting radio, so a mast can't move where it transmits from. Closest route: a placed mast with a `RelayTransceiver` (the vanilla command trucks have one, 2000 m), if relays pass voice on; to be tested | M | Unclear |
@@ -82,7 +82,19 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [ ] Battery as its own child entity on the radio models, hidden while taken out (needs the radio models split)
 - [ ] Charging (vehicle racks, later)
 
+## Milestone 4: live displays
+
+- [x] MR3000P: copy of the display faces on LOD0 with a render target material (export script `DISPLAYS`), layout with the Arma 3 home screen fields, `M3TRS_RadioDisplayComponent` drawing it while the local player holds the radio (off, booting, RX/TX, frequency, battery bars blinking below 10%, OWN number from the RplId, CH "M" for manual mode, PWR LO without antenna; SIG NO, SEC NO, SQ OFF because Reforger has no receive state, encryption or tone squelch)
+- [ ] Test in game: display readable and upright in hand, redraws on tuning, power, boot, battery; printed display shows otherwise
+- [ ] Menu pages (GPS, LINK, battery) and keys as actions on the keypad; GPS page replaces the hint
+- [ ] M3TR display (MR3000U, MR3000H) on the ground, drawn while a player is close and looking at it
+- [ ] An LCD font (vanilla has none; Roboto Condensed for now)
+
 ## Decisions
+
+- The Arma 3 radio window becomes a live display on the model (render target) with keys as interaction actions: Reforger's own way (vanilla ballistic table), no separate window.
+
+- No channels or presets for now (decided 2026-12-22): the frequency is changed directly with the tune actions and the VoN menu. The Arma 3 mod's plan (16 channels 0.5 MHz apart, presets `default` to `default4` from 40 MHz, 8 MHz apart, sides as in ACRE2's Basic Mission Setup) is its own, not the real radio's, and can be the starting point if channels come later.
 
 - Batteries follow the Arma 3 mod: opt-in, one battery type per radio, taking one out rounds its charge down, a radio that was on boots again when a charged battery goes in. Unlike Arma 3, the life is one scale for all radios instead of hours per radio.
 

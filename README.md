@@ -11,6 +11,7 @@ The R&S M3TR radio family for Arma Reforger, ported from the [M3TR Radio Suite](
 - Works with the vanilla radios: same VoN menu, plus on/off and tuning on the radio's panel (also on manpacks and radios on the ground), and players with a vanilla US radio hear it on the same frequency
 - **Removable antennas**: without one a radio reaches only 150 m. Taking it off puts it in your inventory; fitting it takes it from there. Look at the antenna socket to get the actions. Each radio takes only its own antenna
 - **GPS**: *Show GPS position* on the radio shows its grid and altitude. The manpacks need the M3TR GPS antenna plugged in (radios come without one)
+- **Live display** (MR3000P): held in your hand, the radio's LCD shows its frequency, RX/TX, battery and boot state
 - **Boot time**: a radio switched on sends and receives after 3 seconds
 - **Batteries** (opt-in): radios drain their battery while on, faster while transmitting, and switch off when it's empty. Look at the radio's battery to take it out or put the fullest one from your inventory in. Turn them on in the mission header: `"m_M3TRS_Settings": { "m_bBatteries": 1, "m_fBatteryLifeScale": 1 }`
 - **Game Master props**: MR3000P and MR3000U props (decoration, not working radios), radio handset, speaker microphone, headset and headset stand

@@ -74,6 +74,9 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
   }
   M3TRS_RadioBootComponent "{16135790C729115D}" {
   }
+  M3TRS_RadioDisplayComponent "{E094C25782D03391}" {
+   m_sLayout "{54F2FCB2D1A0B786}UI/layouts/M3TRS/M3TRS_MR3000P_Display.layout"
+  }
   M3TRS_RadioBatteryComponent "{BE41F464B1F3B5F0}" {
    m_sDefaultBattery "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et"
    m_fBatteryLife 10

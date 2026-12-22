@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{54F2FCB2D1A0B786}UI/layouts/M3TRS/M3TRS_MR3000P_Display.layout"
+ Configurations {
+  LayoutResourceClass PC {
+  }
+  LayoutResourceClass XBOX_ONE : PC {
+  }
+  LayoutResourceClass XBOX_SERIES : PC {
+  }
+  LayoutResourceClass PS4 : PC {
+  }
+  LayoutResourceClass PS5 : PC {
+  }
+  LayoutResourceClass HEADLESS : PC {
+  }
+ }
+}

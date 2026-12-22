@@ -7,7 +7,8 @@ Run with Blender, not Python:
 <m3trs assets dir> is the Arma 3 repository's assets/ folder (entities/*.blend, textures/).
 Writes every model in MODELS (or only the named ones) to <addon dir>/<folder>/<name>.fbx:
 
-- M3TRS_MR3000P          MR3000P body and battery, as the radio item (no antenna)
+- M3TRS_MR3000P          MR3000P body and battery, as the radio item (no antenna), with a copy of
+                         its display for the live display (DISPLAYS)
 - M3TRS_MR3000P_Antenna  short antenna, origin at its foot
 - M3TRS_M3TR             M3TR manpack: radio on its battery (no antenna), for MR3000U and MR3000H
 - M3TRS_M3TR_Antenna     whip; origin beside its foot, where it sits on the M3TR's ANT socket
@@ -27,6 +28,7 @@ import math
 import os
 import sys
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -56,6 +58,24 @@ CHILD_OFFSETS = {
     "M3TRS_MR3000P_Antenna": Vector((-0.0353, -0.0081, 0.1848)),
     "M3TRS_M3TR_Antenna": Vector((-0.1361, 0.0187, M3TR_RADIO_ON_BATTERY + 0.3251)),
     "M3TRS_M3TR_GpsAntenna": Vector((-0.1341, 0.0355, M3TR_RADIO_ON_BATTERY + 0.325)),
+}
+
+# Live displays: the display faces of a model (faces of the source material whose UVs lie in
+# "box", pixels of the "size" texture) are copied in front of the glass ("lift" metres) with
+# their own material slot and their UVs stretched over 0..1 (mirroring undone), for a render
+# target material (UI drawn onto the model). The original faces keep the printed display, seen
+# while the render target is hidden. Only on LOD0. "glass" is the lit area inside the box;
+# only faces within "radius" metres of the largest one count (other parts reuse the texture).
+DISPLAYS = {
+    "M3TRS_MR3000P": {
+        "material": "M3TRS_MR3000P",
+        "box": (468, 982, 680, 1117),
+        "glass": (478, 998, 662, 1100),
+        "size": 2048,
+        "slot": "M3TRS_MR3000P_Display",
+        "lift": 0.0003,
+        "radius": 0.04,
+    },
 }
 
 # name: folder, parts [(entity, offset, rotation)], LOD1 decimate ratio (None: LOD0 only),
@@ -154,6 +174,80 @@ def make_lod(source, name, ratio):
     return lod
 
 
+def add_display(obj, spec):
+    """Copy of the display faces with their own material and 0..1 UVs, see DISPLAYS."""
+    size = spec["size"]
+    x0, y0, x1, y1 = spec["box"]
+    u0, u1, v0, v1 = x0 / size, x1 / size, 1 - y1 / size, 1 - y0 / size
+    mesh = obj.data
+    source = next(i for i, m in enumerate(mesh.materials) if m and m.name == spec["material"])
+    material = bpy.data.materials.new(spec["slot"])
+    mesh.materials.append(material)
+    slot = len(mesh.materials) - 1
+
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    uv_layer = bm.loops.layers.uv.active
+    faces = []
+    for face in bm.faces:
+        if face.material_index != source:
+            continue
+        us = [loop[uv_layer].uv.x for loop in face.loops]
+        vs = [loop[uv_layer].uv.y for loop in face.loops]
+        if u0 <= sum(us) / len(us) <= u1 and v0 <= sum(vs) / len(vs) <= v1:
+            faces.append(face)
+    if not faces:
+        raise RuntimeError(f"No display faces in {spec['box']}")
+    # Other parts can reuse that bit of texture: keep the faces around the largest one
+    biggest = max(faces, key=lambda f: f.calc_area())
+    centre = biggest.calc_center_median()
+    faces = [f for f in faces if (f.calc_center_median() - centre).length < spec["radius"]
+             and f.normal.dot(biggest.normal) > 0.9]
+
+    # Stretch over the faces' own UV bounds; mirror u if the mapping is mirrored on the model
+    us = [loop[uv_layer].uv.x for f in faces for loop in f.loops]
+    vs = [loop[uv_layer].uv.y for f in faces for loop in f.loops]
+    fu0, fu1, fv0, fv1 = min(us), max(us), min(vs), max(vs)
+    face = max(faces, key=lambda f: f.calc_area())
+    a, b, c = face.loops[0], face.loops[1], face.loops[2]
+    e1, e2 = b.vert.co - a.vert.co, c.vert.co - a.vert.co
+    d1, d2 = b[uv_layer].uv - a[uv_layer].uv, c[uv_layer].uv - a[uv_layer].uv
+    r = 1.0 / (d1.x * d2.y - d2.x * d1.y)
+    tangent_u = (e1 * d2.y - e2 * d1.y) * r
+    tangent_v = (e2 * d1.x - e1 * d2.x) * r
+    mirrored = tangent_u.cross(tangent_v).dot(face.normal) < 0
+
+    copy = bmesh.ops.duplicate(bm, geom=faces)
+    new_faces = [g for g in copy["geom"] if isinstance(g, bmesh.types.BMFace)]
+    new_verts = [g for g in copy["geom"] if isinstance(g, bmesh.types.BMVert)]
+    normal = sum((f.normal * f.calc_area() for f in faces), Vector()).normalized()
+    for vert in new_verts:
+        vert.co += normal * spec["lift"]
+    for f in new_faces:
+        f.material_index = slot
+        for loop in f.loops:
+            u = (loop[uv_layer].uv.x - fu0) / (fu1 - fu0)
+            v = (loop[uv_layer].uv.y - fv0) / (fv1 - fv0)
+            loop[uv_layer].uv = (1 - u if mirrored else u, v)
+    bm.to_mesh(mesh)
+    bm.free()
+
+    # Where the glass lies on the 0..1 display texture (top left origin, as in a UI layout)
+    gx0, gy0, gx1, gy1 = spec["glass"]
+    left = (gx0 / size - fu0) / (fu1 - fu0)
+    right = (gx1 / size - fu0) / (fu1 - fu0)
+    if mirrored:
+        left, right = 1 - right, 1 - left
+    top = 1 - ((1 - gy0 / size) - fv0) / (fv1 - fv0)
+    bottom = 1 - ((1 - gy1 / size) - fv0) / (fv1 - fv0)
+    pts = [v.co for v in mesh.vertices if any(v.index in p.vertices for p in mesh.polygons if p.material_index == slot)]
+    low = Vector(min(p[i] for p in pts) for i in range(3))
+    high = Vector(max(p[i] for p in pts) for i in range(3))
+    print(f"[M3TRS] display {spec['slot']}: {len(new_faces)} faces, mirrored {mirrored}, normal {tuple(round(c, 3) for c in normal)}")
+    print(f"[M3TRS] display texture {round((fu1 - fu0) * size)} x {round((fv1 - fv0) * size)} px, glass at {left:.3f} {top:.3f} .. {right:.3f} {bottom:.3f}")
+    print(f"[M3TRS] display bounds (Blender) {tuple(round(c, 4) for c in low)} .. {tuple(round(c, 4) for c in high)}")
+
+
 def make_box(name, min_corner, max_corner, usage):
     """UBX_ box collider spanning two corners."""
     size = Vector(max_corner) - Vector(min_corner)
@@ -214,6 +308,8 @@ def build(entities, addon_dir, name):
     if lod1_ratio:
         objects.append(make_lod(lod0, f"{name}_LOD1", lod1_ratio))
     low, high = bounds([lod0])
+    if name in DISPLAYS:
+        add_display(lod0, DISPLAYS[name])
     objects.append(make_box(f"UBX_{name}", low, high, usage))
     print(f"[M3TRS] {name} bounds {tuple(round(v, 4) for v in low)} .. {tuple(round(v, 4) for v in high)}")
     export(objects, os.path.join(addon_dir, *folder.split("/"), f"{name}.fbx"))

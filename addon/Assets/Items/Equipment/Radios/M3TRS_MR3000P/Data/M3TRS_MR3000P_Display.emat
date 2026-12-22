@@ -1,0 +1,11 @@
+MatPBRBasic {
+ Color 1 1 1 1
+ AlphaTest 0.5
+ AllowUserAlphaBias 1
+ BCRMap "$rendertarget"
+ OpacityMap "{DF1F056340230E00}system/textures/defBlack.edds" "{A64A8C63E0FBAE87}system/textures/defWhite.edds" anim( 0 )
+ Refs {
+  "OpacityMap"
+  "M3TRS_RadioDisplayComponent.m_iOpacityMapId"
+ }
+}

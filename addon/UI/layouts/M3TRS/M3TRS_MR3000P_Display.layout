@@ -1,0 +1,349 @@
+FrameWidgetClass {
+ Name "rootFrame"
+ Slot FrameWidgetSlot "{42526E51DB01F548}" {
+  SizeX 512
+  OffsetRight -512
+  SizeY 300
+  OffsetBottom -300
+ }
+ {
+  RTTextureWidgetClass "{B35CB471DD66F451}" {
+   Name "RTTexture0"
+   Slot FrameWidgetSlot "{A2C7CFA970650307}" {
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 512
+    OffsetRight -512
+    SizeY 300
+    OffsetBottom -300
+   }
+   {
+    ImageWidgetClass "{2F2245BDC14A102B}" {
+     Name "Background"
+     Slot FrameWidgetSlot "{28594EF6E2B6AF24}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     Color 0.7 0.78 0.76 1
+    }
+    FrameWidgetClass "{681D8C4519706956}" {
+     Name "Content"
+     Slot FrameWidgetSlot "{D136BD4941E81573}" {
+      Anchor 0 0 1 1
+      PositionX 0
+      OffsetLeft 0
+      PositionY 0
+      OffsetTop 0
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     "Z Order" 1
+     {
+      TextWidgetClass "{FB2F5F7F64311D46}" {
+       Name "Mode"
+       Slot FrameWidgetSlot "{C450330B00630D25}" {
+       }
+       Text "C"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{4721EA741151CB24}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{63E58C50D39EFDFB}" {
+       Name "RxTx"
+       Slot FrameWidgetSlot "{E96C1BEB63F54D40}" {
+       }
+       Text "RX"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{C26A8E7985CE3DC7}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{441FD40193B1443E}" {
+       Name "Own"
+       Slot FrameWidgetSlot "{38088D7BC9297AAA}" {
+       }
+       Text ""
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{E04C65112447E769}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{9C9F92AF90D5C74B}" {
+       Name "ChannelLabel"
+       Slot FrameWidgetSlot "{AA56ADA00172882C}" {
+       }
+       Text "CH"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{55E8C75DFD81137F}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{66D938592FCB0B20}" {
+       Name "FrequencyLabel"
+       Slot FrameWidgetSlot "{255B2D745037F0BC}" {
+       }
+       Text "FREQUENCY"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{4E4E9D66D11D6F6A}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{CCFFA50AAC0E3F26}" {
+       Name "Unit"
+       Slot FrameWidgetSlot "{1F1D87F26C348A40}" {
+       }
+       Text "MHz"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{D69C8F0EED270EB0}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{87DCA02908E178BB}" {
+       Name "Channel"
+       Slot FrameWidgetSlot "{B2252C5413290012}" {
+       }
+       Text "M"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{EB73970021C39C55}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{8A7D40F650031D44}" {
+       Name "Modulation"
+       Slot FrameWidgetSlot "{465F9FCFE3CC3AFF}" {
+       }
+       Text "FM"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{64FFA1ADB7D05EAC}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{74B43345D57B7B55}" {
+       Name "Frequency"
+       Slot FrameWidgetSlot "{32CE7512180E3C01}" {
+       }
+       Text "000.000"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{A95D8E8EEC9822ED}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      ImageWidgetClass "{576EF770F3569957}" {
+       Name "Rule"
+       Slot FrameWidgetSlot "{81A5083FDB5C92E6}" {
+       }
+       Color 0.188 0.2 0.361 1
+      }
+      ImageWidgetClass "{2062CFB26F0E42FF}" {
+       Name "Battery1"
+       Slot FrameWidgetSlot "{AF238149BEFDFA6C}" {
+       }
+       Color 0.188 0.2 0.361 1
+      }
+      ImageWidgetClass "{52F62376AE9E3196}" {
+       Name "Battery2"
+       Slot FrameWidgetSlot "{6A9865A539DECFD0}" {
+       }
+       Color 0.188 0.2 0.361 1
+      }
+      ImageWidgetClass "{FFD0289756FA7D1F}" {
+       Name "Battery3"
+       Slot FrameWidgetSlot "{05C3576B4EA7E58A}" {
+       }
+       Color 0.188 0.2 0.361 1
+      }
+      ImageWidgetClass "{4C86FD61D7519B5F}" {
+       Name "Battery4"
+       Slot FrameWidgetSlot "{5811C81B5AD88BBA}" {
+       }
+       Color 0.188 0.2 0.361 1
+      }
+      TextWidgetClass "{95495A71F122FD0E}" {
+       Name "Signal"
+       Slot FrameWidgetSlot "{DC1E3C30E32546BA}" {
+       }
+       Text "NO"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{FC23F12B9FA832FB}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{7AD7445F02CC1877}" {
+       Name "Secure"
+       Slot FrameWidgetSlot "{9656077B6CA48010}" {
+       }
+       Text "NO"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{8515FB5829AF8611}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{BA860DAB1207D23E}" {
+       Name "Squelch"
+       Slot FrameWidgetSlot "{8B1C947B4BF1C34D}" {
+       }
+       Text "OFF"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{AE5F7020FCFE1306}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{630BA019FA23D1BF}" {
+       Name "Power"
+       Slot FrameWidgetSlot "{E15288E019C866A2}" {
+       }
+       Text "5W"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{01D74B64B9E8B668}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{6B9B7BE4FF3FE6BF}" {
+       Name "BatteryLabel"
+       Slot FrameWidgetSlot "{BE5BDCE6F473FD16}" {
+       }
+       Text "BAT"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{F8E0C739D8E8DF76}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{A21CE17EFFA41DE8}" {
+       Name "SignalLabel"
+       Slot FrameWidgetSlot "{43F177F8C0294F83}" {
+       }
+       Text "SIG"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{0C0DBD043D319F28}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{B32D16C86A523040}" {
+       Name "SecureLabel"
+       Slot FrameWidgetSlot "{365EF7F8959C7B22}" {
+       }
+       Text "SEC"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{5193452F49985BC5}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{7F919A70B83D95A7}" {
+       Name "SquelchLabel"
+       Slot FrameWidgetSlot "{935ECE117CF03BA1}" {
+       }
+       Text "SQ"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{78AE9AE7F70ADE65}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{686B5317C937E0A1}" {
+       Name "PowerLabel"
+       Slot FrameWidgetSlot "{4897C716234823ED}" {
+       }
+       Text "PWR"
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Right
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{46AA3766DEB78B2F}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      TextWidgetClass "{A6CCDC55CF801FE2}" {
+       Name "Message"
+       Slot FrameWidgetSlot "{DC3B06AFF6449578}" {
+       }
+       Text ""
+       "Font Size" 30
+       "Min Font Size" 30
+       Color 0.188 0.2 0.361 1
+       "Horizontal Alignment" Center
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{C9D49B2DFB5B37A9}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
