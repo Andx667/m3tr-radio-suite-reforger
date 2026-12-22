@@ -12,6 +12,7 @@ Writes every model in MODELS (or only the named ones) to <addon dir>/<folder>/<n
 - M3TRS_M3TR             M3TR manpack: radio on its battery (no antenna), for MR3000U and MR3000H
 - M3TRS_M3TR_Antenna     whip; origin beside its foot, where it sits on the M3TR's ANT socket
 - M3TRS_M3TR_GpsAntenna  GPS antenna; origin where it sits on the M3TR's GPS socket
+- M3TRS_MR3000P_Battery, M3TRS_M3TR_Battery  battery items (the radio models keep their battery)
 - M3TRS_Handset, M3TRS_SpeakerMic, M3TRS_Headset, M3TRS_HeadsetStand  accessory props
 
 The antennas are both the antenna item and the antenna model on the radio: the prefab places
@@ -77,6 +78,12 @@ MODELS = {
     "M3TRS_M3TR_GpsAntenna": (f"{RADIOS}/M3TRS_M3TR", [
         ("gps_antenna", (0, 0, 0), M3TR_ANTENNA_ROTATION),
     ], None, "ItemFireView"),
+    "M3TRS_MR3000P_Battery": (f"{RADIOS}/M3TRS_MR3000P", [
+        ("mr3000p_battery", (0, 0, 0), 0),
+    ], None, "ItemFireView"),
+    "M3TRS_M3TR_Battery": (f"{RADIOS}/M3TRS_M3TR", [
+        ("m3tr_battery", (0, 0, 0), 0),
+    ], 0.35, "ItemFireView"),
     "M3TRS_Handset": (ACCESSORIES, [("handset", (0, 0, 0), 0)], 0.35, "PropFireView"),
     "M3TRS_SpeakerMic": (ACCESSORIES, [("speaker_mic", (0, 0, 0), 0)], 0.35, "PropFireView"),
     "M3TRS_Headset": (ACCESSORIES, [("headset", (0, 0, 0), 0)], 0.35, "PropFireView"),

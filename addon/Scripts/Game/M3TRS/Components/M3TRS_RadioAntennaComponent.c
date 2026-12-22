@@ -14,6 +14,9 @@ class M3TRS_RadioAntennaComponent : ScriptComponent
 	[Attribute("", UIWidgets.ResourcePickerThumbnail, "Antenna fitted when the radio spawns. Empty: no antenna", "et", category: "M3TRS")]
 	protected ResourceName m_sDefaultAntenna;
 
+	[Attribute("", UIWidgets.ResourcePickerThumbnail, "Antenna prefabs that fit this radio; prefabs inheriting from them fit too. Empty: only the default antenna", "et", category: "M3TRS")]
+	protected ref array<ResourceName> m_aAcceptedAntennas;
+
 	[Attribute("150", UIWidgets.EditBox, "Transmitting range in metres without an antenna", "0 100000 1", category: "M3TRS")]
 	protected float m_fRangeWithoutAntenna;
 
@@ -58,6 +61,37 @@ class M3TRS_RadioAntennaComponent : ScriptComponent
 	bool HasAntenna()
 	{
 		return !m_sFittedAntenna.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True if the antenna item fits this radio (see m_aAcceptedAntennas)
+	bool AcceptsAntenna(notnull IEntity item)
+	{
+		if (!item.FindComponent(M3TRS_AntennaItemComponent))
+			return false;
+
+		array<ResourceName> accepted = {};
+		if (m_aAcceptedAntennas && !m_aAcceptedAntennas.IsEmpty())
+			accepted.Copy(m_aAcceptedAntennas);
+		else if (!m_sDefaultAntenna.IsEmpty())
+			accepted.Insert(m_sDefaultAntenna);
+
+		return M3TRS_Inventory.IsFromPrefab(item, accepted);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! First antenna in the user's inventory that fits this radio, null if there is none
+	IEntity FindAcceptedAntenna(notnull IEntity user)
+	{
+		array<IEntity> items = {};
+		M3TRS_Inventory.GetItemsWithComponent(user, M3TRS_AntennaItemComponent, items);
+		foreach (IEntity item : items)
+		{
+			if (AcceptsAntenna(item))
+				return item;
+		}
+
+		return null;
 	}
 
 	//------------------------------------------------------------------------------------------------

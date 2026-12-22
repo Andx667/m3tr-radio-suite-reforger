@@ -81,6 +81,11 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
   }
   M3TRS_RadioBootComponent "{1E3CCF34E4A16E04}" {
   }
+  M3TRS_RadioBatteryComponent "{0F2C797CC2A38234}" {
+   m_sDefaultBattery "{FB0368FF6CC1ADE3}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Battery.et"
+   m_fBatteryLife 12
+   m_fTransmitFactor 8
+  }
   M3TRS_HideAttachmentsInSlotComponent "{959EB574D22D094C}" {
   }
   ActionsManagerComponent "{508AB5952B584B2E}" {
@@ -105,23 +110,40 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      }
      Radius 0.08
     }
+    UserActionContext "{139FC3BFCE674AD3}" {
+     ContextName "m3trs_battery"
+     Position PointInfo "{9BC8F3B3B918ED72}" {
+      Offset 0 0.06 0
+     }
+     Radius 0.12
+    }
    }
    additionalActions {
+    M3TRS_RemoveBatteryAction "{FD23F55EB78AD297}" {
+     ParentContextList {
+      "m3trs_battery"
+     }
+    }
+    M3TRS_InsertBatteryAction "{465D8AF6D77DF6EC}" {
+     ParentContextList {
+      "m3trs_battery"
+     }
+    }
     SCR_EquipClothAction "{553AEBE8F3B60801}" : "{83B98F1A96591AC6}Prefabs/Characters/Core/Actions/EquipClothAction.conf" {
     }
-    SCR_RadioToggleUserAction "{9BCD02796F2E9244}" {
+    M3TRS_RadioPowerAction "{9BCD02796F2E9244}" {
      ParentContextList {
       "m3trs_panel"
      }
     }
-    SCR_RadioTuningUserAction "{3B06623B77BA2FBB}" {
+    M3TRS_RadioTuneAction "{3B06623B77BA2FBB}" {
      ParentContextList {
       "m3trs_panel"
      }
      UIInfo UIInfo "{FD9FF02E3055A5D9}" {
      }
     }
-    SCR_RadioTuningUserAction "{87D4F4C42F6A9518}" {
+    M3TRS_RadioTuneAction "{87D4F4C42F6A9518}" {
      ParentContextList {
       "m3trs_panel"
      }

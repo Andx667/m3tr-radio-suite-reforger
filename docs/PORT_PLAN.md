@@ -24,7 +24,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 | Props and accessories | Static props (radio props without function, accessories) with `SCR_EditableEntityComponent`; their registry is appended to Game Master's edit mode by a modded `SCR_PlacingEditorComponentClass` | S | Written, untested |
 | 16 channels, presets per side | Channel table on the radio (replicated channel index), `SetTransceiverFrequency`; presets per faction from the mission header; channel actions next to the vanilla tuning actions; channel name in the VoN menu by modding `SCR_VONEntryRadio` | M | Not started |
 | CTCSS tone | Tone off: faction key (talks to vanilla radios). Tone set: key `M3TRS_CTCSS_<tone>`. Unlike ACRE2 it works both ways: without the tone you don't hear them either. The key is per radio, so on the manpacks both transceivers share it | M | Not started |
-| Batteries that drain | Battery item with its charge (replicated, like the antenna); server timer drains it, `SetPower(false)` when empty; faster while transmitting needs the sender's `OnCapture` sent to the server. Settings in the mission header. RJB Radio Battery System shows it works | M | Not started |
+| Batteries that drain | Battery items with their charge (`M3TRS_BatteryItemComponent`, not stackable); `M3TRS_RadioBatteryComponent` on the radio: the server drains every 5 s while on, switches off when empty, refuses power without charge; transmit time reported by the sender's player controller (RPC, once a second). Opt-in in the mission header | M | Written, untested; battery stays visible on the radio models |
 | RX-only position | Mod `SCR_VONController.ActivateVON` to refuse a radio set to RX. Client side only: there is no server check of who may transmit | M | Not started |
 | LINK page: signal and last heard | Signal from `SCR_VoNComponent.OnReceive` (`quality`, on the receiving client). Last heard: at the start of a transmission the server sends a `ScriptedRadioMessage` with the sender's grid on the same transceiver; its `OnDelivery` runs on the server for every radio in range with the same key and frequency, and stores the grid on that radio. Transmissions without the message show FROM NO GPS | M | Not started |
 | Radio window: knobs, keys, LCD | Own menu (layout with image and button widgets, text for the LCD), opened by an action on the radio; every change goes to the server by RPC | L | Not started |
@@ -34,7 +34,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 | Ground spike and SATCOM antennas | Range is counted from the transmitting radio, so a mast can't move where it transmits from. Closest route: a placed mast with a `RelayTransceiver` (the vanilla command trucks have one, 2000 m), if relays pass voice on; to be tested | M | Unclear |
 | Headset or loudspeaker | Received radio audio only reaches the clients the server picked, through their own `VoNComponent`; script can't play it again for anyone nearby. Only hack: a hidden receive-only radio for every character near the loudspeaker, heard in their headset, not from the radio's position | â€” | Drop, or try the hack later |
 | ACRE2 signal model (terrain, power, antenna gain) | VoN range is a plain distance from the sender. Rough stand-in: set the range on each transmission from the antenna and the height above ground. Real terrain loss needs VoN outside the game (Lima Charlie: TeamSpeak plugin) | â€” | Out of scope |
-| CBA settings | `m_M3TRS_Settings` in the mission header (as BCM Field Radio Relay does), read with `M3TRS_Settings.Get()` | S | Empty placeholder |
+| CBA settings | `m_M3TRS_Settings` in the mission header (as BCM Field Radio Relay does), read with `M3TRS_Settings.Get()` | S | Batteries on/off and life scale; rack charge time comes with the racks |
 | ACE3 interaction | Action contexts on the radio model (as the antenna actions) | â€” | Done |
 
 ### Engine findings
@@ -67,17 +67,32 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [x] Props for Game Master: MR3000P, MR3000U, handset, speaker microphone, headset, headset stand
 - [x] Mission header settings placeholder
 - [x] Import the new models in Workbench, compile, check the prefabs open without errors
-- [ ] Test in game: manpack worn and dropped, VoN on both channels, antenna and GPS antenna actions, boot delay, props in Game Master
+- [x] Own power and tuning actions (work on the ground and on manpacks), boot driven by the server, antennas only fit their radio
+- [ ] Test in game: manpack worn and dropped, VoN on both channels, power and tuning on the ground, antenna and GPS antenna actions (the wrong antenna must not fit), boot delay and switching off while booting, props in Game Master (vanilla items still listed)
 - [ ] Worn model of the M3TR, rigged to the character (until then the AN/PRC-77's)
 - [ ] Radios in the Arsenal (faction entity catalogs)
 
+## Milestone 3: batteries
+
+- [x] Battery items (MR3000P 10 h, M3TR 12 h; transmitting drains 5 and 8 times as fast), models exported from the Arma 3 sources
+- [x] Radio battery component: drain on the server, empty switches off, no power without charge, swap actions on the radio's battery, charge in the action names, hint to the carrier when it runs out
+- [x] Transmit time reported to the server by the transmitting player's controller
+- [x] Mission settings: batteries on/off (default off, as in Arma 3), battery life scale
+- [ ] Test: drain with a small life scale, empty radio switching off, swap, power refused without battery, transmit drain on a dedicated server
+- [ ] Battery as its own child entity on the radio models, hidden while taken out (needs the radio models split)
+- [ ] Charging (vehicle racks, later)
+
 ## Decisions
+
+- Batteries follow the Arma 3 mod: opt-in, one battery type per radio, taking one out rounds its charge down, a radio that was on boots again when a charged battery goes in. Unlike Arma 3, the life is one scale for all radios instead of hours per radio.
 
 - Parent is `Radio_base.et`, not `Radio_ANPRC68.et`: the AN/PRC-68's knob animations need its model's bones.
 - Defaults from the vanilla radios: handheld 1300 m, manpack 2000 m. The MR3000P (5 W) gets 1500 m.
 - The antenna's range lives on the antenna item, so other antennas (the manpacks' whip) need no script change.
 - Manpacks are built on `Radio_base.et`, not on the AN/PRC-77's `Radio_Deployable_Base.et`: that one makes the radio a Conflict respawn point.
-- The M3TR antenna gives 2500 m (the vanilla manpacks have 2000 m; the M3TR sends with 10 W). It fits every radio, so an MR3000P with it reaches as far as a manpack: the range lives on the antenna, not on the transmit power.
+- The M3TR antenna gives 2500 m (the vanilla manpacks have 2000 m; the M3TR sends with 10 W). Each radio accepts only its own antenna (`m_aAcceptedAntennas`, default: the radio's default antenna, prefabs inheriting from it included), so the MR3000P's short antenna doesn't fit a manpack and the whip doesn't fit the MR3000P.
+- Power and tuning use our own actions (`M3TRS_RadioPowerAction`, `M3TRS_RadioTuneAction`): vanilla's only show while a radio is inspected in the hands, and the manpacks can't be held. Both switch and tune on the server only, which replicates the result.
+- The boot delay runs on the server from the power action, with the booting state replicated; switching off while booting cancels the boot. Power switched on by anything else (scripts, other mods) is caught and boots too.
 - The MR3000H starts at 1.6 MHz, not the real 1.5 MHz, so its 200 kHz steps land on the vanilla frequencies (multiples of 200 kHz).
 - The manpacks' two channels start on 48 MHz (vanilla US platoon net) and 56 MHz (the Arma 3 mod's BLUFOR preset, channel 1).
 - Game Master props are static, like vanilla small props, not physics objects as in Arma 3.
@@ -85,8 +100,10 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 
 ## Open questions
 
-- Boot delay: does the server get `BaseRadioComponent.OnPowerChanged` when a player switches a radio on? Power is switched on the player's machine (`SCR_RadioComponent.RadioToggle`). If the server doesn't see it, the delay does nothing.
-- Does the modded `SCR_PlacingEditorComponentClass` constructor run after the vanilla one (so `m_Registries` is filled), and does the edit mode prefab's `GetResourceName()` contain `EditorModeEdit`?
+- Battery: does `SCR_VoNComponent.IsTransmitingRadio` and `GetTransmitRadio` on the sender's machine give the radio for manpacks and handhelds alike? Is the modded `SCR_PlayerController.OnUpdate` called every frame on the local machine?
+
+- Does `BaseTransceiver.SetFrequency` on the server reach the clients (vanilla Conflict tunes base radios that way), and does a VoN menu frequency change on a manpack still work next to our tune action?
+- Does the modded `SCR_PlacingEditorComponentClass` constructor run after the vanilla one, not instead of it? If instead, the content browser loses the vanilla prefabs. And does the edit mode prefab's `GetResourceName()` contain `EditorModeEdit`?
 - Do parent slot changes fire on every machine, so the manpack's antenna hides for everyone when it is worn?
 - Does `RplProp`'s change callback run for the initial state of a radio that a joining client streams in? If not, the antenna model shows the wrong state for clients who joined later. The range is unaffected (server side).
 - The AN/PRC-68's animation graph is still referenced in the item's animation attachments. With the new model, check whether it warns, and drop it if so.

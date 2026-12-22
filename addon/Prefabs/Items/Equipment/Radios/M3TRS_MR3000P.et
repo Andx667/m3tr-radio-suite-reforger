@@ -74,6 +74,11 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
   }
   M3TRS_RadioBootComponent "{16135790C729115D}" {
   }
+  M3TRS_RadioBatteryComponent "{BE41F464B1F3B5F0}" {
+   m_sDefaultBattery "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et"
+   m_fBatteryLife 10
+   m_fTransmitFactor 5
+  }
   ActionsManagerComponent "{508AB5952B584B2E}" {
    ActionContexts {
     UserActionContext "{508AC2ABEC97066C}" {
@@ -103,16 +108,33 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      }
      Radius 0.1
     }
+    UserActionContext "{105CF2C52249857A}" {
+     ContextName "m3trs_battery"
+     Position PointInfo "{1C0F95047D0B1970}" {
+      Offset 0 0.03 0
+     }
+     Radius 0.06
+    }
    }
    additionalActions {
-    SCR_RadioTuningUserAction "{5A6C68D870C367A4}" {
+    M3TRS_RemoveBatteryAction "{F826FF6A12E21F3C}" {
+     ParentContextList {
+      "m3trs_battery"
+     }
+    }
+    M3TRS_InsertBatteryAction "{EA0EDBF2B723597B}" {
+     ParentContextList {
+      "m3trs_battery"
+     }
+    }
+    M3TRS_RadioTuneAction "{5A6C68D870C367A4}" {
      ParentContextList {
       "knob_channel"
      }
      UIInfo UIInfo "{5A6CAA8BCC0111C7}" {
      }
     }
-    SCR_RadioTuningUserAction "{5A6C68D86B2E64E0}" {
+    M3TRS_RadioTuneAction "{5A6C68D86B2E64E0}" {
      ParentContextList {
       "knob_channel"
      }
@@ -120,7 +142,7 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      }
      m_bTuneUp 1
     }
-    SCR_RadioToggleUserAction "{5A6C68D85E74BF75}" {
+    M3TRS_RadioPowerAction "{5A6C68D85E74BF75}" {
      ParentContextList {
       "knob_toggle"
      }

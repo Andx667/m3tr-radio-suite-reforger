@@ -3,19 +3,25 @@ class M3TRS_RadioBootComponentClass : ScriptComponentClass
 {
 }
 
-//! Boot delay, like ACRE2's AN/PRC-152 and the Arma 3 M3TRS radios: a radio switched on stays off
-//! for m_fBootTime seconds, then comes on.
+//! Boot delay, like ACRE2's AN/PRC-152 and the Arma 3 M3TRS radios: a radio switched on boots for
+//! m_fBootTime seconds before it comes on.
 //!
-//! The server keeps it off: when the radio's BaseRadioComponent reports that it was switched on,
-//! the server switches it off again and back on after the boot time. Switching it on again while
-//! it boots doesn't skip the wait. A radio that spawns switched on doesn't boot.
+//! Everything happens on the server, which replicates the radio's power and the booting state:
+//! - M3TRS_RadioPowerAction calls TogglePower(): off if on or booting, otherwise it boots.
+//! - Anything else that switches the radio on (scripts, other mods) is caught in OnPowerChanged:
+//!   the radio goes off again and boots.
+//! A radio that spawns switched on doesn't boot.
 class M3TRS_RadioBootComponent : ScriptComponent
 {
 	[Attribute("3", UIWidgets.EditBox, "Seconds after switching on before the radio sends and receives. 0: none", "0 60 0.1", category: "M3TRS")]
 	protected float m_fBootTime;
 
 	protected BaseRadioComponent m_Radio;
+
+	//! True while the radio boots. Replicated, so every machine can show it.
+	[RplProp()]
 	protected bool m_bBooting;
+
 	//! True while this component switches the radio itself, so its own change isn't handled again
 	protected bool m_bSwitching;
 
@@ -40,34 +46,83 @@ class M3TRS_RadioBootComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! True while the radio boots (server only; clients see it as switched off)
+	//! True while the radio boots
 	bool IsBooting()
 	{
 		return m_bBooting;
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void OnPowerChanged(bool powered)
+	//! Server only. The power switch: switches the radio off if it is on or booting, otherwise
+	//! starts booting it.
+	void TogglePower()
 	{
-		UpdateLocalVonEntries(powered);
-
-		if (!powered || m_bSwitching || m_fBootTime <= 0 || !Replication.IsServer())
+		if (!m_Radio)
 			return;
 
-		// Switched on: keep it off until the boot time is over
-		SetPower(false);
+		if (m_Radio.IsPowered() || m_bBooting)
+		{
+			CancelBoot();
+			SetPower(false);
+			return;
+		}
+
+		StartBoot();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server only. Boots the radio, or switches it on if it has no boot time. Does nothing
+	//! without power (M3TRS_RadioBatteryComponent).
+	void StartBoot()
+	{
+		if (!HasPower())
+			return;
+
+		if (m_fBootTime <= 0)
+		{
+			SetPower(true);
+			return;
+		}
+
 		if (m_bBooting)
 			return;
 
 		m_bBooting = true;
+		Replication.BumpMe();
 		GetGame().GetCallqueue().CallLater(FinishBoot, m_fBootTime * 1000, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server only. Stops booting; the radio stays off.
+	void CancelBoot()
+	{
+		if (!m_bBooting)
+			return;
+
+		GetGame().GetCallqueue().Remove(FinishBoot);
+		m_bBooting = false;
+		Replication.BumpMe();
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected void FinishBoot()
 	{
 		m_bBooting = false;
-		SetPower(true);
+		Replication.BumpMe();
+		if (HasPower())
+			SetPower(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! False if the radio's battery is missing or empty
+	protected bool HasPower()
+	{
+		IEntity owner = GetOwner();
+		if (!owner)
+			return false;
+
+		M3TRS_RadioBatteryComponent battery = M3TRS_RadioBatteryComponent.Cast(owner.FindComponent(M3TRS_RadioBatteryComponent));
+		return !battery || battery.HasPower();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -79,6 +134,28 @@ class M3TRS_RadioBootComponent : ScriptComponent
 		m_bSwitching = true;
 		m_Radio.SetPower(powered);
 		m_bSwitching = false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OnPowerChanged(bool powered)
+	{
+		UpdateLocalVonEntries(powered);
+
+		if (m_bSwitching || !Replication.IsServer())
+			return;
+
+		// Switched by something other than TogglePower
+		if (!powered)
+		{
+			CancelBoot();
+			return;
+		}
+
+		if (m_fBootTime > 0)
+		{
+			SetPower(false);
+			StartBoot();
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

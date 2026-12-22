@@ -1,0 +1,25 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "D4C63DB35FE46766"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "M3TR Battery"
+     Description "Rechargeable battery for the MR3000U and MR3000H"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 1.4
+    }
+    m_bStackable 0
+   }
+  }
+  MeshObject "{8016089F34E0A7E4}" {
+   Object "{43FFA361D69EFA38}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Battery.xob"
+  }
+  RigidBody "{610BC9C536B18838}" {
+   ModelGeometry 1
+  }
+  M3TRS_BatteryItemComponent "{ABFE2487646349EC}" {
+  }
+ }
+}

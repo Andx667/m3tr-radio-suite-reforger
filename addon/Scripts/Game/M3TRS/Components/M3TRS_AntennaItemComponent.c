@@ -57,11 +57,4 @@ class M3TRS_AntennaItemComponent : ScriptComponent
 	{
 		M3TRS_Inventory.GiveToUser(prefab, user);
 	}
-
-	//------------------------------------------------------------------------------------------------
-	//! First antenna item in the user's inventory, null if there is none.
-	static IEntity FindInInventory(notnull IEntity user)
-	{
-		return M3TRS_Inventory.FindItemWithComponent(user, M3TRS_AntennaItemComponent);
-	}
 }

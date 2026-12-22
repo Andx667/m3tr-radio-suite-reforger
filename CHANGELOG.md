@@ -8,6 +8,10 @@
 - MR3000U and MR3000H manpack radios: backpack slot, two channels, 25 to 512 and 1.6 to 108 MHz; worn, they still show the AN/PRC-77 model
 - M3TR antenna (2500 m) and M3TR GPS antenna items
 - GPS: built into the MR3000P, the manpacks need the GPS antenna plugged in; *Show GPS position* action shows grid and altitude
-- 3-second boot time after switching a radio on
+- 3-second boot time after switching a radio on; switching off while it boots cancels it
+- Own power and tuning actions on the radio's panel: they work on manpacks and on radios on the ground, not only when inspecting a radio in your hands
+- Antennas fit only their own radio
+- Batteries (opt-in in the mission settings): MR3000P and M3TR battery items with their own charge, drain while on and faster while transmitting, empty radios switch off, remove and insert actions on the radio
+- Mission settings `m_M3TRS_Settings`: batteries on/off, battery life scale
 - Game Master props: MR3000P, MR3000U, radio handset, speaker microphone, headset, headset stand
 - Mission header settings `m_M3TRS_Settings` (empty placeholder)

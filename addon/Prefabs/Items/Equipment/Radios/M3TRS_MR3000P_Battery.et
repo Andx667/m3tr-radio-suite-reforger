@@ -1,0 +1,25 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "D1C195F189527EBF"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "MR3000P Battery"
+     Description "Rechargeable battery for the MR3000P"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.4
+    }
+    m_bStackable 0
+   }
+  }
+  MeshObject "{8016089F34E0A7E4}" {
+   Object "{6AA5FE1DC0EA137A}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Battery.xob"
+  }
+  RigidBody "{610BC9C536B18838}" {
+   ModelGeometry 1
+  }
+  M3TRS_BatteryItemComponent "{ED5A283C5698427A}" {
+  }
+ }
+}

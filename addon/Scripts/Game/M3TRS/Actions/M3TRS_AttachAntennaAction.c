@@ -1,4 +1,5 @@
-//! Fits an antenna from the user's inventory to an M3TRS radio that has none.
+//! Fits an antenna from the user's inventory to an M3TRS radio that has none. Only antennas the
+//! radio accepts (M3TRS_RadioAntennaComponent.AcceptsAntenna) fit.
 class M3TRS_AttachAntennaAction : ScriptedUserAction
 {
 	protected M3TRS_RadioAntennaComponent m_Antenna;
@@ -18,10 +19,10 @@ class M3TRS_AttachAntennaAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (M3TRS_AntennaItemComponent.FindInInventory(user))
+		if (m_Antenna && m_Antenna.FindAcceptedAntenna(user))
 			return true;
 
-		SetCannotPerformReason("No antenna in inventory");
+		SetCannotPerformReason("No fitting antenna in inventory");
 		return false;
 	}
 
@@ -32,7 +33,7 @@ class M3TRS_AttachAntennaAction : ScriptedUserAction
 		if (!m_Antenna || !pUserEntity || !Replication.IsServer() || m_Antenna.HasAntenna())
 			return;
 
-		IEntity item = M3TRS_AntennaItemComponent.FindInInventory(pUserEntity);
+		IEntity item = m_Antenna.FindAcceptedAntenna(pUserEntity);
 		if (!item)
 			return;
 

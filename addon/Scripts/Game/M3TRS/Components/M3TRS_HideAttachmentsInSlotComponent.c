@@ -10,6 +10,8 @@ class M3TRS_HideAttachmentsInSlotComponentClass : ScriptComponentClass
 class M3TRS_HideAttachmentsInSlotComponent : ScriptComponent
 {
 	protected InventoryItemComponent m_Item;
+	//! Set from the slot change event's new slot, not read back from the item during the event
+	protected bool m_bInSlot;
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -18,7 +20,10 @@ class M3TRS_HideAttachmentsInSlotComponent : ScriptComponent
 
 		m_Item = InventoryItemComponent.Cast(owner.FindComponent(InventoryItemComponent));
 		if (m_Item)
+		{
+			m_bInSlot = m_Item.GetParentSlot() != null;
 			m_Item.m_OnParentSlotChangedInvoker.Insert(OnParentSlotChanged);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -35,12 +40,14 @@ class M3TRS_HideAttachmentsInSlotComponent : ScriptComponent
 	static bool ShouldHide(notnull IEntity owner)
 	{
 		M3TRS_HideAttachmentsInSlotComponent component = M3TRS_HideAttachmentsInSlotComponent.Cast(owner.FindComponent(M3TRS_HideAttachmentsInSlotComponent));
-		return component && component.m_Item && component.m_Item.GetParentSlot();
+		return component && component.m_bInSlot;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected void OnParentSlotChanged(InventoryStorageSlot oldSlot, InventoryStorageSlot newSlot)
 	{
+		m_bInSlot = newSlot != null;
+
 		IEntity owner = GetOwner();
 		if (!owner)
 			return;

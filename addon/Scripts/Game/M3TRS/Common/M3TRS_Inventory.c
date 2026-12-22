@@ -21,6 +21,47 @@ class M3TRS_Inventory
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! All items in the user's inventory that have a component of the given type.
+	//! \return number of items found
+	static int GetItemsWithComponent(notnull IEntity user, typename componentType, notnull array<IEntity> outItems)
+	{
+		outItems.Clear();
+		InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(user.FindComponent(InventoryStorageManagerComponent));
+		if (!inventory)
+			return 0;
+
+		array<IEntity> items = {};
+		inventory.GetItems(items);
+		foreach (IEntity item : items)
+		{
+			if (item && item.FindComponent(componentType))
+				outItems.Insert(item);
+		}
+
+		return outItems.Count();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True if the entity was spawned from one of the prefabs, or from a prefab inheriting from one
+	static bool IsFromPrefab(notnull IEntity entity, notnull array<ResourceName> prefabs)
+	{
+		EntityPrefabData prefabData = entity.GetPrefabData();
+		if (!prefabData)
+			return false;
+
+		BaseContainer prefab = prefabData.GetPrefab();
+		while (prefab)
+		{
+			if (prefabs.Contains(prefab.GetResourceName()))
+				return true;
+
+			prefab = prefab.GetAncestor();
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server only. Puts a prefab into the user's inventory, or next to the user when the inventory
 	//! is full.
 	static void GiveToUser(ResourceName prefab, notnull IEntity user)
@@ -29,15 +70,34 @@ class M3TRS_Inventory
 		if (inventory && inventory.TrySpawnPrefabToStorage(prefab))
 			return;
 
+		SpawnForUser(prefab, user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server only. Spawns a prefab at the user's feet, for an item that needs setting up (a
+	//! battery's charge) before PutIntoInventory.
+	//! \return the spawned entity, null if the prefab can't be loaded
+	static IEntity SpawnForUser(ResourceName prefab, notnull IEntity user)
+	{
 		Resource resource = Resource.Load(prefab);
 		if (!resource || !resource.IsValid())
-			return;
+			return null;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		user.GetWorldTransform(params.Transform);
 		params.Transform[3] = params.Transform[3] + vector.Up * 0.1;
-		GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
+		return GetGame().SpawnEntityPrefab(resource, user.GetWorld(), params);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server only. Moves an item into the user's inventory; it stays where it is when the
+	//! inventory is full.
+	//! \return true if it went in
+	static bool PutIntoInventory(notnull IEntity item, notnull IEntity user)
+	{
+		InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(user.FindComponent(InventoryStorageManagerComponent));
+		return inventory && inventory.TryInsertItem(item);
 	}
 
 	//------------------------------------------------------------------------------------------------
