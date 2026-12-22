@@ -1,0 +1,21 @@
+# Enfusion files created by Workbench
+*.rdb
+UserMaps.desc
+# Mesh import intermediate, Workbench writes it again on reimport
+*.txo
+
+# enfusion-mcp handler scripts, copied in while Workbench is driven by Claude; never published
+addon/Scripts/WorkbenchGame/EnfusionMCP/
+
+# Never ignore .meta files: they hold the resource GUIDs.
+
+# Profiles and logs of local test runs
+/.local/
+
+# Editors and OS
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Claude Code, per machine
+.claude/settings.local.json

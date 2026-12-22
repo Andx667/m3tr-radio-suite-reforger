@@ -1,0 +1,151 @@
+GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
+ ID "5C090D78DB6944D2"
+ components {
+  BaseRadioComponent "{5A30BAE7673C63CA}" {
+   "Encryption key" "chickenNuggets"
+   "Turned on" 1
+   Transceivers {
+    RadioTransceiver "{ABF7006824F8E49F}" {
+     ChannelFrequency 48000
+     "Transmitting Range" 1500
+     "Min tunable frequency" 25000
+     "Max tunable frequency" 146000
+     "Frequency resolution" 200
+    }
+   }
+  }
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "MR3000P"
+     Description "Handheld radio of the R&S M3TR family, VHF 25 to 146 MHz"
+     Icon "{2FBD8DA665FB8AF1}UI/Textures/VON/ANPRC68-100px_UI.edds"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 1
+     SizeSetupStrategy Manual
+     ItemVolume 300
+     RestingUP Forward
+     RestingAdditiveOffsetLS 0 0 0.15
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{CB9DFC8AD32EE703}" {
+     AnimationInstance "{332D4A7512E78419}Assets/Items/Equipment/workspaces/Radio_ANPRC68_player.asi"
+     AnimationAttachments {
+      AnimationAttachmentInfo "{E5034F8AE310C390}" {
+       AnimGraph "{402BB5FA2891D687}Assets/Items/Equipment/workspaces/Radio_ANPRC68.agr"
+       AnimInstance "{332D4A7512E78419}Assets/Items/Equipment/workspaces/Radio_ANPRC68_player.asi"
+       BindingName "Gadget"
+      }
+     }
+     AllowInspection 1
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{A2E336E92CC0F06F}" {
+      CameraPreset Top
+      CameraOrbitAngles 20 0 0
+      CameraDistanceToItem 1
+      CameraOffset 0 -0.015 0
+      FOV 10
+     }
+     SCR_VONPreviewAttributes "{A6DF2CCE2905EAB3}" {
+      CameraOrbitAngles -30 180 45
+      CameraDistanceToItem 0.6
+      FOV 40
+     }
+    }
+   }
+  }
+  MeshObject "{5A30BAE7673C63D1}" {
+   Object "{E7E16787C385BF75}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P.xob"
+  }
+  RigidBody "{5A30BAE7673C63D3}" {
+   CenterOfMass 0 0.1 0
+   CCDRadius 0.015
+  }
+  SCR_RadioComponent "{5A30BAE7673C63D4}" {
+   m_eAnimVariable ANPRC68
+  }
+  M3TRS_RadioAntennaComponent "{B4A14079A39CEE89}" {
+   m_sDefaultAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
+   m_fRangeWithoutAntenna 150
+  }
+  ActionsManagerComponent "{508AB5952B584B2E}" {
+   ActionContexts {
+    UserActionContext "{508AC2ABEC97066C}" {
+     Position PointInfo "{508AC2ABEAC4A0F5}" {
+      Offset 0 0.1 0
+     }
+     Radius 0.115
+    }
+    UserActionContext "{5A6C68D89FC6B6F6}" {
+     ContextName "knob_channel"
+     Position PointInfo "{5A6C68D890CB5EAB}" {
+      Offset 0.012 0.2 0.007
+     }
+     Radius 0.1
+    }
+    UserActionContext "{5A6C68D886CBB1B0}" {
+     ContextName "knob_toggle"
+     Position PointInfo "{5A6C68D87D3DCDDC}" {
+      Offset 0 0.2 -0.01
+     }
+     Radius 0.1
+    }
+    UserActionContext "{0729E10F3C197B0A}" {
+     ContextName "m3trs_antenna"
+     Position PointInfo "{A56E2DDAAEC6BBB1}" {
+      Offset -0.03 0.22 0
+     }
+     Radius 0.1
+    }
+   }
+   additionalActions {
+    SCR_RadioTuningUserAction "{5A6C68D870C367A4}" {
+     ParentContextList {
+      "knob_channel"
+     }
+     UIInfo UIInfo "{5A6CAA8BCC0111C7}" {
+     }
+    }
+    SCR_RadioTuningUserAction "{5A6C68D86B2E64E0}" {
+     ParentContextList {
+      "knob_channel"
+     }
+     UIInfo UIInfo "{5A6CAA8BCDB68993}" {
+     }
+     m_bTuneUp 1
+    }
+    SCR_RadioToggleUserAction "{5A6C68D85E74BF75}" {
+     ParentContextList {
+      "knob_toggle"
+     }
+    }
+    M3TRS_RemoveAntennaAction "{DA8AA682188C0B58}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+    M3TRS_AttachAntennaAction "{BF85DD834FA0F5C7}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "C07B1A6F983D092C"
+   components {
+    Hierarchy "{74E77C319B2285BC}" {
+    }
+    MeshObject "{D48F7BDAE54F533B}" {
+     Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
+    }
+    M3TRS_AntennaVisualComponent "{54C953781B95E78D}" {
+    }
+   }
+   coords -0.0353 0.1848 -0.0081
+  }
+ }
+}

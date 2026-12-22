@@ -1,0 +1,25 @@
+GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
+ ID "5E85A146C337722D"
+ components {
+  InventoryItemComponent "{5222EB4D0C73006B}" {
+   Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
+    ItemDisplayName UIInfo "{5222EB4D07D865FA}" {
+     Name "MR3000P Antenna"
+     Description "Short flexible antenna for the MR3000P"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
+     Weight 0.1
+    }
+   }
+  }
+  MeshObject "{CB01B62E1A6B5ECE}" {
+   Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
+  }
+  RigidBody "{15C5EEBBBAE8D665}" {
+   ModelGeometry 1
+  }
+  M3TRS_AntennaItemComponent "{49313F38809636AB}" {
+   m_fRange 1500
+  }
+ }
+}

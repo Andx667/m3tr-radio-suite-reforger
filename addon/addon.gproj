@@ -1,0 +1,22 @@
+GameProject {
+ ID "M3TR_Radio_Suite"
+ GUID "13810433C6B3A4ED"
+ TITLE "M3TR Radio Suite"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}
