@@ -25,6 +25,14 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
+    GeometryParam UBX_M3TRS_MR3000P_battery {
+     LayerPreset "ItemFireView"
+     SurfaceProperties {
+      "{5EAA7FB0A83F90CF}Common/Materials/Game/plastic.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
    }
    Common TXOCommonClass "{6B2CEECA090C26A0}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }

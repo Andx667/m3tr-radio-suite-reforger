@@ -6,15 +6,17 @@ Log: `Documents/My Games/ArmaReforgerWorkbench/logs/<session>/console.log`, or t
 
 ## Setup
 
-1. Open the mod in Workbench and check the scripts compile without errors (Script Editor, Build; only vanilla warnings).
-2. Open a small vanilla world with a player spawn in the World Editor (any world you can play in from the editor).
-3. Place on the ground next to the spawn point:
-   - 2 × `M3TRS_MR3000P`, `M3TRS_MR3000U`, `M3TRS_MR3000H`
-   - 1 × each antenna: `M3TRS_MR3000P_Antenna`, `M3TRS_M3TR_Antenna`, `M3TRS_M3TR_GpsAntenna`
-   - 2 × each battery: `M3TRS_MR3000P_Battery`, `M3TRS_M3TR_Battery`
-   - 1 × a vanilla AN/PRC-68 (`Radio_ANPRC68`) to talk to
-4. Save it as a test world in the mod (not in the vanilla world).
-5. Batteries are off by default. For section 6, turn them on with a mission header that sets `"m_M3TRS_Settings": { "m_bBatteries": 1, "m_fBatteryLifeScale": 0.01 }` (MR3000P empty after 6 minutes, M3TR after 7). If the World Editor's play mode doesn't use your mission header, temporarily make `M3TRS_Settings.AreBatteriesEnabled()` return true and the life scale 0.01, and don't commit that.
+The test world lives in the dev project `dev/` (*M3TR Radio Suite Dev (do not publish)*), which depends on the addon, so it never ships with the mod.
+
+1. Open Workbench on the dev project with `tools/open_dev_workbench.ps1`. It passes the addon's folder with `-addonsDir`; opening `dev/dev.gproj` from the launcher alone fails with "dependency can't be added". Check the scripts compile without errors (only vanilla warnings).
+2. Open `Worlds/M3TRS_Test/M3TRS_Test.ent`: a sub-scene of the vanilla `MpTest_Basic`, with a radio manager, the Plain game mode and one US spawn point.
+3. Play. In the spawn menu pick the loadout *M3TRS tester* and the spawn point. The character carries:
+   - an ALICE backpack with the MR3000U inside
+   - in the pants an MR3000P and an MR3000P battery
+   - in the vest's buttpack an M3TR battery (too big for a uniform pocket)
+   - in the jacket an M3TR antenna (the whip, to fit to the MR3000P) and the GPS antenna
+4. In a row 3 m north of the spawn point lie: 2 × MR3000P, MR3000U, MR3000H, one of each antenna, 2 × each battery and a vanilla AN/PRC-68 to talk to.
+5. Batteries are on in the test world, with a short life (life scale 0.01: MR3000P empty after 6 minutes, M3TR after 7), set in `dev/Missions/M3TRS_Test.conf`. Play mode in the World Editor runs without a mission header, so the dev script `dev/Scripts/Game/M3TRS_Test/M3TRS_TestSettings.c` reads that file's header through `M3TRS_SettingsFallback`. The log shows the source once per mission: "[M3TRS] Settings from fallback …" in Workbench, "from mission header" on a real mission start. To test with batteries off ("With batteries off" in section 6), set `m_bBatteries 0` in the .conf and recompile scripts (the settings are cached until then).
 
 ## 1. Without play mode
 
@@ -27,14 +29,16 @@ Log: `Documents/My Games/ArmaReforgerWorkbench/logs/<session>/console.log`, or t
 
 Look at the radio on the ground for the F actions, then pick it up and take it in hand.
 
+- [ ] Antennas, the GPS antenna and the MR3000P battery fit a uniform pocket; the M3TR battery only fits the vest's buttpack or a backpack.
 - [ ] Picking up and dropping works; on the ground the radio rests on the surface, not floating or sunk in.
-- [ ] Held in hand: size and grip look right; the antenna points up.
+- [ ] Held in hand: size and grip look right; the front (display and keypad) faces you, the antenna points up.
 - [ ] Actions on the ground: *Turn on*, *Tune* up and down, *Remove antenna*, *Show GPS position*, and with batteries on *Remove battery (100%)*.
 - [ ] *Turn on*: the action reads *Turn off (booting)* for 3 seconds, then *Turn off*. The radio transmits only after the boot.
 - [ ] *Turn off (booting)* during those 3 seconds cancels the boot: the radio stays off.
 - [ ] Tuning: each step changes the frequency by 0.2 MHz; the action names the new frequency. Tuning is refused while off ("Radio is off") and at 25 and 146 MHz ("End of band").
 - [ ] The VoN menu lists the MR3000P with its frequency; changing it there and with the action shows the same value.
-- [ ] *Remove antenna*: the antenna goes into the inventory and disappears from the model. *Attach antenna* puts it back. With only the M3TR antenna in the inventory, *Attach antenna* is refused ("No fitting antenna in inventory").
+- [ ] *Remove antenna*: the antenna goes into a pocket, the vest or the backpack (not a hidden slot) and disappears from the model. One attach action per antenna type you carry, named after it (*Attach MR3000P Antenna*, *Attach M3TR Antenna*): carrying both, you choose which one goes on. Without any antenna in the inventory, no attach action shows.
+- [ ] The M3TR whip fits the MR3000P: the model shows the whip standing on the MR3000P's connector (check it sits on the socket, not floating or sunk in), and the range is 2000 m (section 7).
 - [ ] *Show GPS position* shows a hint with a grid that matches the map; while the radio is off it is refused ("Radio is off").
 
 ## 3. MR3000P display
@@ -57,13 +61,13 @@ Hold the radio in hand and look at the display (inspect it if needed).
 
 For MR3000U and MR3000H:
 
-- [ ] Picking up puts it on the back (backpack slot); while worn the antenna and GPS antenna aren't visible (the worn model is the AN/PRC-77's for now).
+- [ ] It can't be worn on the back; picking it up puts it into a backpack (it is too big for uniform and vest pouches). In the backpack its antenna, GPS antenna and battery models don't show beside the soldier.
 - [ ] Dropped on the ground: the M3TR model with antenna; it stands upright.
 - [ ] Actions on the ground: power, tune (first channel only), *Remove antenna*, *Attach GPS antenna* / *Remove GPS antenna*, *Show GPS position*.
 - [ ] *Show GPS position* shows a grid with the GPS antenna fitted and `NO FIX` without it.
-- [ ] The VoN menu lists both channels of a worn manpack: 48 MHz and 56 MHz by default.
+- [ ] The VoN menu lists both channels of a manpack in the backpack: 48 MHz and 56 MHz by default; transmitting on them works.
 - [ ] Band ends: MR3000U 25 to 512 MHz, MR3000H 1.6 to 108 MHz.
-- [ ] The MR3000P antenna doesn't fit a manpack; the M3TR antenna doesn't fit the MR3000P.
+- [ ] The MR3000P's short antenna fits a manpack: the model shows it on the ANT socket, range 1800 m (section 7).
 - [ ] Boot delay as on the MR3000P.
 
 ## 5. Props in Game Master
@@ -77,6 +81,7 @@ Needs a world with Game Master (or a GM game mode in the test world).
 
 With batteries on and life scale 0.01 (see Setup).
 
+- [ ] Taking the battery out removes it from the radio model (MR3000P and manpacks on the ground); putting one in shows it again. Without a battery, a manpack lying on the ground drops onto its body (its battery collider switches off) instead of floating 12 cm above the ground; no "[M3TRS] … no collider" warning in the log.
 - [ ] *Remove battery (n%)* on a radio that is on: the battery goes into the inventory with its charge (rounded down), the radio switches off.
 - [ ] *Turn on* without a battery is refused with the reason.
 - [ ] *Insert battery* puts in the fullest fitting battery you carry; a radio that was on boots again.
@@ -93,15 +98,24 @@ Start one or two clients with Peer Tool, with Workbench as the server.
 
 - [ ] Two players with an MR3000P on the same frequency hear each other; on another frequency they don't.
 - [ ] MR3000P and the AN/PRC-68 on the same frequency hear each other.
-- [ ] Range: with the antenna they hear each other at 1400 m and not at 1600 m; without it at 140 m and not at 160 m. Manpacks with the antenna: 2500 m.
+- [ ] Range: with the antenna they hear each other at 1400 m and not at 1600 m; without it at 140 m and not at 160 m. Manpacks with the whip: 2500 m. Swapped antennas: MR3000P with the whip 2000 m, manpack with the short antenna 1800 m.
 - [ ] Tuning on one machine: the other player's VoN menu and display show the new frequency (SetFrequency replicates).
 - [ ] Power and boot: the other player sees the same state in the action names.
 - [ ] Antenna removed on one machine: the model shows it removed on the other.
-- [ ] A worn manpack's antenna is hidden for the other player too.
+- [ ] A manpack's antenna is hidden for the other player too while it is in a backpack.
 - [ ] Join in progress: remove an antenna, then start a new client; it sees the radio without the antenna.
 - [ ] Display: `TX` shows only on the transmitting player's radio, and only for them.
 - [ ] Batteries on a dedicated-like setup: transmitting from a client drains faster on the server (the action name's charge for both players).
 - [ ] No script errors on the server or the clients.
+
+## Photo scene (promo screenshots)
+
+`dev/Worlds/M3TRS_Photo/M3TRS_Photo.ent` is an Arland sub-scene with a radio table at 3000, 3000: the M3TR and the MR3000P (on a map) on a US field table, with compass, binoculars and a spare battery, a second M3TR on the ground, chair, ammo and MRE boxes, generator, sandbags and a small tent. Radio fronts face -z, so put the camera south of the table. Double-click `M3TRS_Photo_Table` in the entity list to jump there.
+
+- Item shots: World Editor viewport; time of day and weather from Arland's TimeAndWeatherManager (the World Editor's time and weather tools).
+- Character shots: play mode spawns the test loadout next to the table (MR3000P in the pocket, MR3000U in the backpack).
+- Preset shots: *Plugins > M3TRS > M3TRS Photo Shot* (dev project, World Editor) alternates between aiming the camera at the next of five shots (table, MR3000P, M3TR, scene, M3TR on the ground) and saving it, so run it twice per shot with a few seconds between. Pictures go to `Documents/My Games/ArmaReforgerWorkbench/profile/M3TRS_Photos/` at the viewport's size (maximise the viewport for bigger ones); `python tools/crop_photos.py` crops the editor overlays off into `cropped/`. Turn off place names in the viewport, they show in the 3D view.
+- Rebuild or move the scene with `tools/make_photo_scene.py` (centre and terrain slope at the top of the script). It overwrites the layer, so edits made in the World Editor are lost.
 
 ## Results
 

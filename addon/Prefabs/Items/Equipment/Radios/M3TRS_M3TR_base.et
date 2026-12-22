@@ -31,8 +31,8 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      Weight 6
      SizeSetupStrategy Manual
-     ItemDimensions 25 25 25
-     ItemVolume 10000
+     ItemDimensions 20 20 20
+     ItemVolume 6000
     }
     CustomAttributes {
      PreviewRenderAttributes "{0D8ED82D42C479E6}" {
@@ -49,7 +49,6 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      }
     }
     m_Size SLOT_2x2
-    m_SlotType SLOT_BACKPACK
    }
   }
   MeshObject "{5A30BAE7673C63D1}" {
@@ -63,18 +62,18 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
    m_iRadioCategory MANPACK
    m_iRadioType ANPRC77
   }
-  BaseLoadoutClothComponent "{8CED82254B885477}" {
-   AreaType LoadoutBackpackArea "{7DA437CC43D4FFE8}" {
-   }
-   WornModel "{BA5D2EE89E84BDA3}Assets/Items/Equipment/Radios/Radio_ANPRC77/Radio_ANPRC77_01.xob"
-   ItemModel "{49BC69CD6438C0C1}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR.xob"
-   VisibleInVehicle 0
-   DepthBack 0.025
-   OffsetShoulderLeft -0.1
-   OffsetShoulderRight 0.1
-  }
   M3TRS_RadioAntennaComponent "{1A6E33AFBBFE4B8F}" {
    m_sDefaultAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
+   m_aAntennas {
+    M3TRS_AntennaRange "{8372499A752CD19E}" {
+     m_sAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
+     m_fRange 2500
+    }
+    M3TRS_AntennaRange "{1B7FE5F426C103F6}" {
+     m_sAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
+     m_fRange 1800
+    }
+   }
    m_fRangeWithoutAntenna 150
   }
   M3TRS_GpsComponent "{3C007C31FD909C0E}" {
@@ -85,6 +84,7 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
    m_sDefaultBattery "{FB0368FF6CC1ADE3}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Battery.et"
    m_fBatteryLife 12
    m_fTransmitFactor 8
+   m_sBatteryCollider "UBX_M3TRS_M3TR_battery"
   }
   M3TRS_HideAttachmentsInSlotComponent "{959EB574D22D094C}" {
   }
@@ -129,8 +129,6 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
       "m3trs_battery"
      }
     }
-    SCR_EquipClothAction "{553AEBE8F3B60801}" : "{83B98F1A96591AC6}Prefabs/Characters/Core/Actions/EquipClothAction.conf" {
-    }
     M3TRS_RadioPowerAction "{9BCD02796F2E9244}" {
      ParentContextList {
       "m3trs_panel"
@@ -165,6 +163,13 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      ParentContextList {
       "m3trs_antenna"
      }
+     m_iAntennaType 0
+    }
+    M3TRS_AttachAntennaAction "{D2AB2F5985D97D9F}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+     m_iAntennaType 1
     }
     M3TRS_RemoveGpsAntennaAction "{B7783E1853D2A69F}" {
      ParentContextList {
@@ -189,6 +194,7 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      Object "{83013123462D7CAC}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Antenna.xob"
     }
     M3TRS_AntennaVisualComponent "{9B215B02B2EEE921}" {
+     m_sAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
     }
    }
    coords -0.1361 0.45 0.0187
@@ -207,6 +213,37 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
     }
    }
    coords -0.1341 0.4499 0.0355
+  }
+ }
+ {
+  GenericEntity {
+   ID "43CE972AA6F4334D"
+   components {
+    Hierarchy "{8A29DBB936019384}" {
+    }
+    MeshObject "{B3DD4A5FC0040EBE}" {
+     Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
+    }
+    M3TRS_AntennaVisualComponent "{6A591DD608233442}" {
+     m_sAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
+    }
+   }
+   coords -0.1431 0.4559 -0.0036
+  }
+ }
+ {
+  GenericEntity {
+   ID "02619104DA18C996"
+   components {
+    Hierarchy "{566BA0427CE676FF}" {
+    }
+    MeshObject "{6C43528BF7DA0BFF}" {
+     Object "{43FFA361D69EFA38}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Battery.xob"
+    }
+    M3TRS_BatteryVisualComponent "{612AA7CEBB6862BF}" {
+    }
+   }
+   coords 0 0 0
   }
  }
 }

@@ -3,11 +3,12 @@ class M3TRS_AntennaItemComponentClass : ScriptComponentClass
 {
 }
 
-//! An inventory item that can be fitted to an M3TRS radio (M3TRS_RadioAntennaComponent).
-//! The radio takes over the antenna's range while it is fitted.
+//! An inventory item that can be fitted to an M3TRS radio (M3TRS_RadioAntennaComponent). The
+//! radio's own table sets the range with this antenna; m_fRange is the fallback for a radio
+//! without one.
 class M3TRS_AntennaItemComponent : ScriptComponent
 {
-	[Attribute("1500", UIWidgets.EditBox, "Transmitting range in metres of a radio with this antenna fitted", "0 100000 1", category: "M3TRS")]
+	[Attribute("1500", UIWidgets.EditBox, "Transmitting range in metres of a radio with this antenna fitted, if the radio sets none for it (M3TRS_RadioAntennaComponent.m_aAntennas)", "0 100000 1", category: "M3TRS")]
 	protected float m_fRange;
 
 	//------------------------------------------------------------------------------------------------

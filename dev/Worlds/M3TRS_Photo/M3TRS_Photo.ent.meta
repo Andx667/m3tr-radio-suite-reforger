@@ -1,0 +1,15 @@
+MetaFileClass {
+ Name "{52B30BAF9B278E56}Worlds/M3TRS_Photo/M3TRS_Photo.ent"
+ Configurations {
+  ENTResourceClass PC {
+  }
+  ENTResourceClass XBOX_ONE : PC {
+  }
+  ENTResourceClass XBOX_SERIES : PC {
+  }
+  ENTResourceClass PS4 : PC {
+  }
+  ENTResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -49,7 +49,29 @@ class M3TRS_Inventory
 		if (!prefabData)
 			return false;
 
-		BaseContainer prefab = prefabData.GetPrefab();
+		return IsContainerFrom(prefabData.GetPrefab(), prefabs);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! True if the prefab is one of the prefabs, or inherits from one
+	static bool IsPrefabFrom(ResourceName prefab, notnull array<ResourceName> prefabs)
+	{
+		if (prefab.IsEmpty())
+			return false;
+
+		if (prefabs.Contains(prefab))
+			return true;
+
+		Resource resource = Resource.Load(prefab);
+		if (!resource || !resource.IsValid())
+			return false;
+
+		return IsContainerFrom(resource.GetResource().ToBaseContainer(), prefabs);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool IsContainerFrom(BaseContainer prefab, notnull array<ResourceName> prefabs)
+	{
 		while (prefab)
 		{
 			if (prefabs.Contains(prefab.GetResourceName()))
@@ -63,14 +85,19 @@ class M3TRS_Inventory
 
 	//------------------------------------------------------------------------------------------------
 	//! Server only. Puts a prefab into the user's inventory, or next to the user when the inventory
-	//! is full.
+	//! is full. Spawned first and then inserted as a deposit (pockets, vest, backpack): with any
+	//! purpose the engine may put it into a slot the inventory doesn't show.
 	static void GiveToUser(ResourceName prefab, notnull IEntity user)
 	{
-		InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(user.FindComponent(InventoryStorageManagerComponent));
-		if (inventory && inventory.TrySpawnPrefabToStorage(prefab))
+		IEntity item = SpawnForUser(prefab, user);
+		if (!item)
+		{
+			Print("[M3TRS] Can't spawn " + prefab, LogLevel.WARNING);
 			return;
+		}
 
-		SpawnForUser(prefab, user);
+		if (!PutIntoInventory(item, user))
+			Print("[M3TRS] No room for " + prefab + " in the inventory of " + user + ", left on the ground", LogLevel.NORMAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -91,13 +118,13 @@ class M3TRS_Inventory
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server only. Moves an item into the user's inventory; it stays where it is when the
-	//! inventory is full.
+	//! Server only. Moves an item into the user's inventory as a deposit (pockets, vest, backpack);
+	//! it stays where it is when the inventory is full.
 	//! \return true if it went in
 	static bool PutIntoInventory(notnull IEntity item, notnull IEntity user)
 	{
 		InventoryStorageManagerComponent inventory = InventoryStorageManagerComponent.Cast(user.FindComponent(InventoryStorageManagerComponent));
-		return inventory && inventory.TryInsertItem(item);
+		return inventory && inventory.TryInsertItem(item, EStoragePurpose.PURPOSE_DEPOSIT);
 	}
 
 	//------------------------------------------------------------------------------------------------

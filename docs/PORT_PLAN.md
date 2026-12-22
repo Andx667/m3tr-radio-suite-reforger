@@ -17,14 +17,14 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 |---|---|---|---|
 | MR3000P | Radio prefab on `Radio_base.et`, one transceiver | S | Done, untested |
 | Swappable antennas set the range | Antenna items with a range; `M3TRS_RadioAntennaComponent` sets the range of every transceiver | S | Done, untested |
-| MR3000U, MR3000H manpacks | Backpack radio prefab (gadget type `RADIO_BACKPACK`, like the AN/PRC-77), two transceivers, bands 25 to 512 and 1.6 to 108 MHz; models from the Arma 3 sources | S | Written, untested; worn they show the AN/PRC-77 model |
+| MR3000U, MR3000H manpacks | Manpack radio prefab (gadget type `RADIO_BACKPACK`, like the AN/PRC-77; listed in the VoN menu wherever it is in the inventory), carried inside a backpack for now, two transceivers, bands 25 to 512 and 1.6 to 108 MHz; models from the Arma 3 sources | S | Written, untested; worn they show the AN/PRC-77 model |
 | GPS antenna for the manpacks | Same pattern as the radio antenna: item plus a flag on the radio | S | Written, untested |
 | Boot delay after switching on | The server switches a radio that was switched on off again, and back on after 3 s | S | Written, untested |
 | GPS page | Owner's position as a grid; for now a *Show GPS position* action with a hint, later on the radio's display | S | Written, untested |
 | Props and accessories | Static props (radio props without function, accessories) with `SCR_EditableEntityComponent`; their registry is appended to Game Master's edit mode by a modded `SCR_PlacingEditorComponentClass` | S | Written, untested |
 | 16 channels, presets per side | Channel table on the radio (replicated channel index), `SetTransceiverFrequency`; presets per faction from the mission header; channel actions next to the vanilla tuning actions; channel name in the VoN menu by modding `SCR_VONEntryRadio` | M | Deferred: frequency is changed directly (tune actions, VoN menu) |
 | CTCSS tone | Tone off: faction key (talks to vanilla radios). Tone set: key `M3TRS_CTCSS_<tone>`. Unlike ACRE2 it works both ways: without the tone you don't hear them either. The key is per radio, so on the manpacks both transceivers share it | M | Not started |
-| Batteries that drain | Battery items with their charge (`M3TRS_BatteryItemComponent`, not stackable); `M3TRS_RadioBatteryComponent` on the radio: the server drains every 5 s while on, switches off when empty, refuses power without charge; transmit time reported by the sender's player controller (RPC, once a second). Opt-in in the mission header | M | Written, untested; battery stays visible on the radio models |
+| Batteries that drain | Battery items with their charge (`M3TRS_BatteryItemComponent`, not stackable); `M3TRS_RadioBatteryComponent` on the radio: the server drains every 5 s while on, switches off when empty, refuses power without charge; transmit time reported by the sender's player controller (RPC, once a second). Opt-in in the mission header | M | Written, untested |
 | RX-only position | Mod `SCR_VONController.ActivateVON` to refuse a radio set to RX. Client side only: there is no server check of who may transmit | M | Not started |
 | LINK page: signal and last heard | Signal from `SCR_VoNComponent.OnReceive` (`quality`, on the receiving client). Last heard: at the start of a transmission the server sends a `ScriptedRadioMessage` with the sender's grid on the same transceiver; its `OnDelivery` runs on the server for every radio in range with the same key and frequency, and stores the grid on that radio. Transmissions without the message show FROM NO GPS | M | Not started |
 | Radio window: knobs, keys, LCD | Not a window: a live display on the model (render target, as vanilla's ballistic table: `RTTextureWidget.SetRenderTarget`, material with `$rendertarget`), keys as action contexts on the model, knobs optionally as procedural animation | M | MR3000P home screen written, untested |
@@ -53,10 +53,10 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [x] FBX and textures exported from the Arma 3 sources
 - [x] Import models and textures in Workbench, material, switch the prefabs to them (CONTRIBUTING.md)
 - [x] Antenna model as child entity, hidden without antenna (untested in game)
-- [ ] Look at the model in game: normal map direction (green channel), material, size in hand
+- [x] Look at the model in game: normal map direction (green channel), material, size in hand
 - [ ] Test: VoN menu, tuning, talking to an AN/PRC-68 on the same frequency, range with and without antenna
 - [ ] Test on a dedicated server: antenna state after joining in progress
-- [ ] English and German strings, inventory icon
+- [x] English and German strings, inventory icon
 
 ## Milestone 2: manpacks and the small features
 
@@ -69,7 +69,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [x] Import the new models in Workbench, compile, check the prefabs open without errors
 - [x] Own power and tuning actions (work on the ground and on manpacks), boot driven by the server, antennas only fit their radio
 - [ ] Test in game: manpack worn and dropped, VoN on both channels, power and tuning on the ground, antenna and GPS antenna actions (the wrong antenna must not fit), boot delay and switching off while booting, props in Game Master (vanilla items still listed)
-- [ ] Worn model of the M3TR, rigged to the character (until then the AN/PRC-77's)
+- [ ] Worn model of the M3TR, rigged to the character; then wearable on the back again (`BaseLoadoutClothComponent`, `m_SlotType SLOT_BACKPACK`)
 - [ ] Radios in the Arsenal (faction entity catalogs)
 
 ## Milestone 3: batteries
@@ -79,7 +79,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [x] Transmit time reported to the server by the transmitting player's controller
 - [x] Mission settings: batteries on/off (default off, as in Arma 3), battery life scale
 - [ ] Test: drain with a small life scale, empty radio switching off, swap, power refused without battery, transmit drain on a dedicated server
-- [ ] Battery as its own child entity on the radio models, hidden while taken out (needs the radio models split)
+- [x] Battery as its own child entity on the radio models, hidden while taken out: the radio models are exported without their battery (export script `DETACHED`), the battery item's model is the child (`M3TRS_BatteryVisualComponent`)
 - [ ] Charging (vehicle racks, later)
 
 ## Milestone 4: live displays
@@ -100,9 +100,10 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 
 - Parent is `Radio_base.et`, not `Radio_ANPRC68.et`: the AN/PRC-68's knob animations need its model's bones.
 - Defaults from the vanilla radios: handheld 1300 m, manpack 2000 m. The MR3000P (5 W) gets 1500 m.
-- The antenna's range lives on the antenna item, so other antennas (the manpacks' whip) need no script change.
+- The range of an antenna is set per radio (`M3TRS_RadioAntennaComponent.m_aAntennas`): the same antenna gives the 5 W handheld less range than the 10 W manpack. The antenna item's own range is only the fallback for a radio without that table.
+- Manpacks can't be worn for now (decided 2026-12-22): worn, they showed the vanilla AN/PRC-77 model. They are ordinary items, 20 Ã— 20 Ã— 20 cm and volume 6000 so vanilla backpacks take them; vanilla lists a `RADIO_BACKPACK` radio in the VoN menu wherever it is in the inventory.
 - Manpacks are built on `Radio_base.et`, not on the AN/PRC-77's `Radio_Deployable_Base.et`: that one makes the radio a Conflict respawn point.
-- The M3TR antenna gives 2500 m (the vanilla manpacks have 2000 m; the M3TR sends with 10 W). Each radio accepts only its own antenna (`m_aAcceptedAntennas`, default: the radio's default antenna, prefabs inheriting from it included), so the MR3000P's short antenna doesn't fit a manpack and the whip doesn't fit the MR3000P.
+- The M3TR antenna gives 2500 m (the vanilla manpacks have 2000 m; the M3TR sends with 10 W). All radios have the same antenna connector, so both antennas fit every radio (decided 2026-12-22): MR3000P 1500 m with its short antenna, 2000 m with the whip; MR3000U/H 2500 m with the whip, 1800 m with the short antenna. Each radio has a model of both antennas on its connector (`M3TRS_AntennaVisualComponent.m_sAntenna`); the fitted one shows.
 - Power and tuning use our own actions (`M3TRS_RadioPowerAction`, `M3TRS_RadioTuneAction`): vanilla's only show while a radio is inspected in the hands, and the manpacks can't be held. Both switch and tune on the server only, which replicates the result.
 - The boot delay runs on the server from the power action, with the booting state replicated; switching off while booting cancels the boot. Power switched on by anything else (scripts, other mods) is caught and boots too.
 - The MR3000H starts at 1.6 MHz, not the real 1.5 MHz, so its 200 kHz steps land on the vanilla frequencies (multiples of 200 kHz).

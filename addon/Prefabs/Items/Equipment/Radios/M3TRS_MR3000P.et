@@ -67,6 +67,16 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
   }
   M3TRS_RadioAntennaComponent "{B4A14079A39CEE89}" {
    m_sDefaultAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
+   m_aAntennas {
+    M3TRS_AntennaRange "{80A3DCE5A8B17B7B}" {
+     m_sAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
+     m_fRange 1500
+    }
+    M3TRS_AntennaRange "{AEC69A33CD906B00}" {
+     m_sAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
+     m_fRange 2000
+    }
+   }
    m_fRangeWithoutAntenna 150
   }
   M3TRS_GpsComponent "{7056048FA938831C}" {
@@ -81,6 +91,7 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
    m_sDefaultBattery "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et"
    m_fBatteryLife 10
    m_fTransmitFactor 5
+   m_sBatteryCollider "UBX_M3TRS_MR3000P_battery"
   }
   ActionsManagerComponent "{508AB5952B584B2E}" {
    ActionContexts {
@@ -93,28 +104,28 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
     UserActionContext "{5A6C68D89FC6B6F6}" {
      ContextName "knob_channel"
      Position PointInfo "{5A6C68D890CB5EAB}" {
-      Offset 0.012 0.2 0.007
+      Offset -0.0024 0.181 -0.0083
      }
-     Radius 0.1
+     Radius 0.015
     }
     UserActionContext "{5A6C68D886CBB1B0}" {
      ContextName "knob_toggle"
      Position PointInfo "{5A6C68D87D3DCDDC}" {
-      Offset 0 0.2 -0.01
+      Offset 0.0191 0.181 -0.0083
      }
-     Radius 0.1
+     Radius 0.015
     }
     UserActionContext "{0729E10F3C197B0A}" {
      ContextName "m3trs_antenna"
      Position PointInfo "{A56E2DDAAEC6BBB1}" {
-      Offset -0.03 0.22 0
+      Offset 0.0353 0.195 0.0081
      }
-     Radius 0.1
+     Radius 0.025
     }
     UserActionContext "{105CF2C52249857A}" {
      ContextName "m3trs_battery"
      Position PointInfo "{1C0F95047D0B1970}" {
-      Offset 0 0.03 0
+      Offset 0.0053 0.03 0
      }
      Radius 0.06
     }
@@ -164,6 +175,13 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      ParentContextList {
       "m3trs_antenna"
      }
+     m_iAntennaType 0
+    }
+    M3TRS_AttachAntennaAction "{539D827EF6BC6D86}" {
+     ParentContextList {
+      "m3trs_antenna"
+     }
+     m_iAntennaType 1
     }
    }
   }
@@ -178,9 +196,42 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
      Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
     }
     M3TRS_AntennaVisualComponent "{54C953781B95E78D}" {
+     m_sAntenna "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et"
     }
    }
-   coords -0.0353 0.1848 -0.0081
+   coords 0.0353 0.1848 0.0081
+  }
+ }
+ {
+  GenericEntity {
+   ID "A24D28DDD0035C1C"
+   components {
+    Hierarchy "{B1CFDA811A898279}" {
+    }
+    MeshObject "{6F50BF4B87126630}" {
+     Object "{83013123462D7CAC}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Antenna.xob"
+    }
+    M3TRS_AntennaVisualComponent "{8D3BEC6D7C0D1033}" {
+     m_sAntenna "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et"
+    }
+   }
+   coords 0.0423 0.1789 0.0304
+  }
+ }
+ {
+  GenericEntity {
+   ID "BB7288F3B6471704"
+   components {
+    Hierarchy "{8FE8946343CFF600}" {
+    }
+    MeshObject "{B42289AFBEDADAC3}" {
+     Object "{6AA5FE1DC0EA137A}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Battery.xob"
+    }
+    M3TRS_BatteryVisualComponent "{823E58E212AB8BD9}" {
+    }
+   }
+   coords 0.0053 0 0.0004
+   angles 0 180 0
   }
  }
 }

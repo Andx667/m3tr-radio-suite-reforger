@@ -1,0 +1,64 @@
+SCR_AIWorld AIWorld1 : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 120.5 1.0 136
+}
+PerceptionManager PerceptionManager1 : "{028DAEAD63E056BE}Prefabs/World/Game/PerceptionManager.et" {
+ coords 121.5 1.0 136
+}
+RadioManagerEntity RadioManager1 : "{B8E09FAB91C4ECCD}Prefabs/Systems/Radio/RadioManager.et" {
+ coords 122.5 1.0 136
+}
+SCR_BaseGameMode GameMode_Plain1 : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 118.6 1.0 111.6
+}
+SCR_FactionManager FactionManager_USxUSSR1 : "{589540B35EBA8CDC}Prefabs/MP/Managers/Factions/FactionManager_USxUSSR.et" {
+ coords 119.6 1.0 111.6
+}
+SCR_LoadoutManager LoadoutManager_M3TRS_Test : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{B0F292010C20F2B2}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "M3TRS tester"
+   m_sLoadoutResource "{FC920F616B14F7C5}Prefabs/Characters/M3TRS_Test_Character.et"
+   m_sLoadoutImage "{2B0877799B9B6C66}UI/Textures/EditorPreviews/Characters/BLUFOR/US_Army/Character_US_Rifleman.edds"
+  }
+ }
+ coords 120.6 1.0 111.6
+}
+SCR_SpawnPoint SpawnPoint_US1 : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 122 1.0 140
+}
+GenericEntity M3TRS_Test_MR3000P_1 : "{E85CEBF1FDC3A9DF}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P.et" {
+ coords 118.0 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000P_2 : "{E85CEBF1FDC3A9DF}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P.et" {
+ coords 118.8 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000U : "{4701950E74BB6635}Prefabs/Items/Equipment/Radios/M3TRS_MR3000U.et" {
+ coords 119.6 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000H : "{DE5B51FE60CA026F}Prefabs/Items/Equipment/Radios/M3TRS_MR3000H.et" {
+ coords 120.4 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000P_Antenna : "{F57069217387C7ED}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Antenna.et" {
+ coords 121.2 1.1 143
+}
+GenericEntity M3TRS_Test_M3TR_Antenna : "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et" {
+ coords 122.0 1.1 143
+}
+GenericEntity M3TRS_Test_GpsAntenna : "{AA29C7466C4A9BA8}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_GpsAntenna.et" {
+ coords 122.8 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000P_Battery_1 : "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et" {
+ coords 123.6 1.1 143
+}
+GenericEntity M3TRS_Test_MR3000P_Battery_2 : "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et" {
+ coords 124.4 1.1 143
+}
+GenericEntity M3TRS_Test_M3TR_Battery_1 : "{FB0368FF6CC1ADE3}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Battery.et" {
+ coords 125.2 1.1 143
+}
+GenericEntity M3TRS_Test_M3TR_Battery_2 : "{FB0368FF6CC1ADE3}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Battery.et" {
+ coords 126.0 1.1 143
+}
+GenericEntity M3TRS_Test_ANPRC68 : "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et" {
+ coords 126.8 1.1 143
+}

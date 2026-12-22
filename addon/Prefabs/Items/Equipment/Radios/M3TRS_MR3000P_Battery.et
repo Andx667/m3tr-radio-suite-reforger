@@ -9,6 +9,8 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
     }
     ItemPhysAttributes ItemPhysicalAttributes PhysicalAttributes {
      Weight 0.4
+     SizeSetupStrategy Manual
+     ItemVolume 250
     }
     m_bStackable 0
    }

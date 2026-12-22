@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "M3TRS", description: "Hides the radio's antenna and GPS antenna models while the radio is in an inventory slot (worn or stored).")]
+[ComponentEditorProps(category: "M3TRS", description: "Hides the radio's antenna, GPS antenna and battery models while the radio is in an inventory slot (worn or stored).")]
 class M3TRS_HideAttachmentsInSlotComponentClass : ScriptComponentClass
 {
 }
 
 //! For backpack radios. Worn, the radio shows its worn model on the character, but its child
-//! entities (antenna, GPS antenna) would stay at their offsets from the item and float beside the
+//! entities (antenna, GPS antenna, battery) would stay at their offsets from the item and float beside the
 //! soldier. With this component they are hidden while the radio is in any inventory slot and shown
 //! again (if fitted) when it is dropped.
 class M3TRS_HideAttachmentsInSlotComponent : ScriptComponent
@@ -59,5 +59,9 @@ class M3TRS_HideAttachmentsInSlotComponent : ScriptComponent
 		M3TRS_GpsComponent gps = M3TRS_GpsComponent.Cast(owner.FindComponent(M3TRS_GpsComponent));
 		if (gps)
 			gps.UpdateVisuals();
+
+		M3TRS_RadioBatteryComponent battery = M3TRS_RadioBatteryComponent.Cast(owner.FindComponent(M3TRS_RadioBatteryComponent));
+		if (battery)
+			battery.UpdateVisuals();
 	}
 }

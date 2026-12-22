@@ -27,7 +27,21 @@ GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Pro
      Object "{561DB1157F7A3C6B}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Antenna.xob"
     }
    }
-   coords -0.0353 0.1848 -0.0081
+   coords 0.0353 0.1848 0.0081
+  }
+ }
+ {
+  GenericEntity {
+   ID "63BBDC10A89E3604"
+   components {
+    Hierarchy "{BB598B8CA31F59BE}" {
+    }
+    MeshObject "{E3296D2608F9DAA7}" {
+     Object "{6AA5FE1DC0EA137A}Assets/Items/Equipment/Radios/M3TRS_MR3000P/M3TRS_MR3000P_Battery.xob"
+    }
+   }
+   coords 0.0053 0 0.0004
+   angles 0 180 0
   }
  }
 }

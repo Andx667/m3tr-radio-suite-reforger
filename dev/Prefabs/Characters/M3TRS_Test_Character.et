@@ -1,0 +1,40 @@
+SCR_ChimeraCharacter : "{C5574DAD3956486C}Prefabs/Characters/Campaign/Final/BLUFOR/US_army/Regular/Campaign_US_Player_Rifleman.et" {
+ ID "FC3E5D23A8CBC3EB"
+ components {
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Back {
+     Prefab "{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et"
+    }
+   }
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "{5D7CAAFB9235E902}" {
+     TargetStorage "Pants/Pants_US_BDU.et"
+     PrefabsToSpawn {
+      "{E85CEBF1FDC3A9DF}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P.et" "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et" "{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et" "{922F95F91943F69A}Prefabs/Items/Equipment/Maps/Map_Paper_01/PaperMap_01_folded_US.et" "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+     }
+    }
+    ItemsInitConfigurationItem "{403297B51CAF6750}" {
+     TargetStorage "Back/Backpack_ALICE_Medium.et"
+     PrefabsToSpawn {
+      "{4701950E74BB6635}Prefabs/Items/Equipment/Radios/M3TRS_MR3000U.et"
+     }
+    }
+    ItemsInitConfigurationItem "{57F9ABDB0753E60F}" {
+     TargetStorage "Vest/Vest_ALICE_rifleman.et/Buttpack/Vest_ALICE_buttpack.et"
+     PrefabsToSpawn {
+      "{FB0368FF6CC1ADE3}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Battery.et"
+     }
+    }
+    ItemsInitConfigurationItem "{E78C7B6F308DF83B}" {
+     TargetStorage "Jacket/Jacket_US_BDU.et"
+     PrefabsToSpawn {
+      "{857F503C5DB34624}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_Antenna.et" "{AA29C7466C4A9BA8}Prefabs/Items/Equipment/Radios/M3TRS_M3TR_GpsAntenna.et"
+     }
+    }
+   }
+  }
+ }
+}

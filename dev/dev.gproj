@@ -1,0 +1,8 @@
+GameProject {
+ ID "M3TR_Radio_Suite_Dev"
+ GUID "1662F4601C8915EA"
+ TITLE "M3TR Radio Suite Dev (do not publish)"
+ Dependencies {
+  "13810433C6B3A4ED" "58D0FB3206B6F859"
+ }
+}

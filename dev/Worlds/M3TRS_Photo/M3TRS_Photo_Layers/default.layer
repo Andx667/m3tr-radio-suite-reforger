@@ -1,0 +1,86 @@
+SCR_AIWorld AIWorld1 : "{E0A05C76552E7F58}Prefabs/AI/SCR_AIWorld.et" {
+ coords 2980.000 25.464 2980.000
+}
+PerceptionManager PerceptionManager1 : "{028DAEAD63E056BE}Prefabs/World/Game/PerceptionManager.et" {
+ coords 2979.000 25.470 2980.000
+}
+RadioManagerEntity RadioManager1 : "{B8E09FAB91C4ECCD}Prefabs/Systems/Radio/RadioManager.et" {
+ coords 2978.000 25.476 2980.000
+}
+SCR_BaseGameMode GameMode_Plain1 : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 2977.000 25.482 2980.000
+}
+SCR_FactionManager FactionManager_USxUSSR1 : "{589540B35EBA8CDC}Prefabs/MP/Managers/Factions/FactionManager_USxUSSR.et" {
+ coords 2976.000 25.488 2980.000
+}
+SCR_LoadoutManager LoadoutManager_M3TRS_Photo : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{6A0F3E81C2D94B57}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "M3TRS tester"
+   m_sLoadoutResource "{FC920F616B14F7C5}Prefabs/Characters/M3TRS_Test_Character.et"
+   m_sLoadoutImage "{2B0877799B9B6C66}UI/Textures/EditorPreviews/Characters/BLUFOR/US_Army/Character_US_Rifleman.edds"
+  }
+ }
+ coords 2975.000 25.494 2980.000
+}
+SCR_SpawnPoint SpawnPoint_US1 : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 3000.500 24.279 2997.000
+}
+GenericEntity M3TRS_Photo_Table : "{7762F50A860DD074}Prefabs/Props/Military/Furniture/TableMilitary_US_01.et" {
+ coords 3000.000 24.069 3000.000
+}
+GenericEntity M3TRS_Photo_Map : "{D60220233693B077}Prefabs/Items/Equipment/Maps/Map_Paper_01/Map_Paper_01_unfolded_table.et" {
+ coords 3000.280 24.969 3000.080
+ angles 0 6 0
+}
+GenericEntity M3TRS_Photo_M3TR : "{5E15CB2122C57976}Prefabs/Props/Military/Radios/M3TRS/M3TRS_M3TR_Prop.et" {
+ coords 2999.680 24.969 3000.060
+ angles 0 192 0
+}
+GenericEntity M3TRS_Photo_MR3000P : "{E805E52C7941EF0A}Prefabs/Props/Military/Radios/M3TRS/M3TRS_MR3000P_Prop.et" {
+ coords 3000.160 24.971 2999.880
+ angles 0 -18 0
+}
+GenericEntity M3TRS_Photo_MR3000P_Battery : "{36F81F22DECC662A}Prefabs/Items/Equipment/Radios/M3TRS_MR3000P_Battery.et" {
+ coords 3000.300 24.971 2999.730
+ angles 0 70 0
+}
+GenericEntity M3TRS_Photo_Compass : "{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et" {
+ coords 3000.500 24.971 2999.780
+ angles 0 20 0
+}
+GenericEntity M3TRS_Photo_Binoculars : "{0CF54B9A85D8E0D4}Prefabs/Items/Equipment/Binoculars/Binoculars_M22/Binoculars_M22.et" {
+ coords 3000.500 24.969 3000.240
+ angles 0 60 0
+}
+GenericEntity M3TRS_Photo_Chair : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
+ coords 3000.100 24.043 3000.800
+ angles 0 180 0
+}
+GenericEntity M3TRS_Photo_M3TR_Ground : "{5E15CB2122C57976}Prefabs/Props/Military/Radios/M3TRS/M3TRS_M3TR_Prop.et" {
+ coords 2998.950 24.122 2999.650
+ angles 0 208 0
+}
+GenericEntity M3TRS_Photo_AmmoBox : "{AFD43C42CFAF65E3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_840rnd.et" {
+ coords 2998.550 24.068 3000.550
+ angles 0 8 0
+}
+GenericEntity M3TRS_Photo_MRE : "{24F9FA667DE0B56E}Prefabs/Props/Military/Camps/BoxMRE_01.et" {
+ coords 2998.450 24.031 3001.150
+ angles 0 -12 0
+}
+GenericEntity M3TRS_Photo_Generator : "{4F6BB0502ED3EFBB}Prefabs/Props/Military/Generators/GeneratorPortable_US_01_Off.et" {
+ coords 3002.300 24.005 3001.200
+ angles 0 -30 0
+}
+GenericEntity M3TRS_Photo_Sandbag_1 : "{21D83950DF36F250}Prefabs/Props/Military/Sandbags/Sandbag_01_long_burlap.et" {
+ coords 2997.400 24.135 2999.600
+ angles 0 80 0
+}
+GenericEntity M3TRS_Photo_Sandbag_2 : "{B31A14BC1A0E7776}Prefabs/Props/Military/Sandbags/Sandbag_01_round_burlap.et" {
+ coords 3002.900 24.139 2999.000
+ angles 0 -20 0
+}
+StaticModelEntity M3TRS_Photo_Tent : "{01AE5FD77A9A4C21}Prefabs/Structures/Military/Camps/TentSmallUS_01/TentSmallUS_01.et" {
+ coords 3000.400 23.792 3004.800
+}

@@ -7,13 +7,14 @@ Run with Blender, not Python:
 <m3trs assets dir> is the Arma 3 repository's assets/ folder (entities/*.blend, textures/).
 Writes every model in MODELS (or only the named ones) to <addon dir>/<folder>/<name>.fbx:
 
-- M3TRS_MR3000P          MR3000P body and battery, as the radio item (no antenna), with a copy of
+- M3TRS_MR3000P          MR3000P body, as the radio item (no antenna, no battery), with a copy of
                          its display for the live display (DISPLAYS)
 - M3TRS_MR3000P_Antenna  short antenna, origin at its foot
-- M3TRS_M3TR             M3TR manpack: radio on its battery (no antenna), for MR3000U and MR3000H
+- M3TRS_M3TR             M3TR manpack: radio standing where its battery goes (no antenna, no
+                         battery), for MR3000U and MR3000H
 - M3TRS_M3TR_Antenna     whip; origin beside its foot, where it sits on the M3TR's ANT socket
 - M3TRS_M3TR_GpsAntenna  GPS antenna; origin where it sits on the M3TR's GPS socket
-- M3TRS_MR3000P_Battery, M3TRS_M3TR_Battery  battery items (the radio models keep their battery)
+- M3TRS_MR3000P_Battery, M3TRS_M3TR_Battery  battery items, also the battery models on the radios
 - M3TRS_Handset, M3TRS_SpeakerMic, M3TRS_Headset, M3TRS_HeadsetStand  accessory props
 
 The antennas are both the antenna item and the antenna model on the radio: the prefab places
@@ -54,8 +55,11 @@ M3TR_RADIO_ON_BATTERY = 0.1249
 # Antennas: the rotation is baked into the antenna model, the offset is where the prefab puts
 # the antenna's child entity on the radio.
 M3TR_ANTENNA_ROTATION = -96.9
+# The MR3000P is turned around (180 degrees about Z) so its front faces the camera in the hand
+# animation it borrows from the vanilla AN/PRC-68; its battery and antenna offsets turn with it.
+MR3000P_ROTATION = 180
 CHILD_OFFSETS = {
-    "M3TRS_MR3000P_Antenna": Vector((-0.0353, -0.0081, 0.1848)),
+    "M3TRS_MR3000P_Antenna": Vector((0.0353, 0.0081, 0.1848)),
     "M3TRS_M3TR_Antenna": Vector((-0.1361, 0.0187, M3TR_RADIO_ON_BATTERY + 0.3251)),
     "M3TRS_M3TR_GpsAntenna": Vector((-0.1341, 0.0355, M3TR_RADIO_ON_BATTERY + 0.325)),
 }
@@ -78,12 +82,33 @@ DISPLAYS = {
     },
 }
 
+# Recolouring: the mesh of "entity" is cut at "below" metres, and its olive faces (the radio's
+# green) under the cut get the colour of "like" (UVs moved onto that part's largest face), except
+# faces turned towards "keep_facing". The MR3000P's shell
+# reaches down beside the battery; the real radio is black there, like the battery.
+RECOLOUR = {
+    "M3TRS_MR3000P": {
+        "entity": "mr3000p_body",
+        "below": 0.062,
+        # The front (keypad frame) stays green: faces turned this way are kept (Blender axes,
+        # after the part's rotation)
+        "keep_facing": (0, -1, 0),
+        "texture": "HandheltRadio_baseColor.png",
+        "like": "mr3000p_battery",
+    },
+}
+
+# Parts placed like the others but left out of the mesh: the prefab shows them as child entities
+# (the battery item's model, hidden while the battery is out). They get a collider box of their
+# own in the radio's model, switched off with the battery, and can be the colour source of RECOLOUR.
+DETACHED = {"mr3000p_battery", "m3tr_battery"}
+
 # name: folder, parts [(entity, offset, rotation)], LOD1 decimate ratio (None: LOD0 only),
 # collider layer preset
 MODELS = {
     "M3TRS_MR3000P": (f"{RADIOS}/M3TRS_MR3000P", [
-        ("mr3000p_body", (0, 0, 0), 0),
-        ("mr3000p_battery", (-0.0053, -0.0004, 0), 0),
+        ("mr3000p_body", (0, 0, 0), MR3000P_ROTATION),
+        ("mr3000p_battery", (0.0053, 0.0004, 0), MR3000P_ROTATION),
     ], 0.35, "ItemFireView"),
     "M3TRS_MR3000P_Antenna": (f"{RADIOS}/M3TRS_MR3000P", [
         ("mr3000p_antenna_short", (0, 0, 0), 0),
@@ -248,6 +273,59 @@ def add_display(obj, spec):
     print(f"[M3TRS] display bounds (Blender) {tuple(round(c, 4) for c in low)} .. {tuple(round(c, 4) for c in high)}")
 
 
+def is_olive(rgb):
+    """The radio's olive green: red and green about equal, clearly more than blue, not dark."""
+    r, g, b = rgb
+    return g > 0.2 and g >= r * 0.95 and r > b * 1.15
+
+
+def recolour(objects, like_objects, spec, textures):
+    """Moves the UVs of olive faces below spec["below"] onto the colour of the like_objects."""
+    image = bpy.data.images.load(os.path.join(textures, spec["texture"]))
+    width, height = image.size
+    pixels = image.pixels[:]
+
+    def colour(uv):
+        x = int((uv[0] % 1) * width) % width
+        y = int((uv[1] % 1) * height) % height
+        i = (y * width + x) * 4
+        return pixels[i:i + 3]
+
+    # Target colour: the middle of the largest face of the like part
+    source = max((obj for obj in like_objects if obj.type == "MESH"), key=lambda obj: len(obj.data.polygons))
+    face = max(source.data.polygons, key=lambda poly: poly.area)
+    source_uv = source.data.uv_layers.active.data
+    target = sum((source_uv[i].uv for i in face.loop_indices), Vector((0, 0))) / len(face.loop_indices)
+
+    below = spec["below"]
+    count = 0
+    for obj in objects:
+        if obj.type != "MESH" or not obj.data.uv_layers:
+            continue
+        # Cut the mesh at the height, so faces reaching across it are split there
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        geometry = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geometry, plane_co=(0, 0, below), plane_no=(0, 0, 1))
+        bm.to_mesh(obj.data)
+        bm.free()
+        vertices = obj.data.vertices
+        uv = obj.data.uv_layers.active.data
+        for poly in obj.data.polygons:
+            if max(vertices[v].co.z for v in poly.vertices) > below + 1e-5:
+                continue
+            if "keep_facing" in spec and poly.normal.dot(Vector(spec["keep_facing"])) > 0.5:
+                continue
+            rgb = [sum(colour(uv[i].uv)[c] for i in poly.loop_indices) / len(poly.loop_indices) for c in range(3)]
+            if not is_olive(rgb):
+                continue
+            for i in poly.loop_indices:
+                uv[i].uv = target
+            count += 1
+    bpy.data.images.remove(image)
+    print(f"[M3TRS] recoloured {count} faces of {spec['entity']} below {spec['below']} m like {spec['like']}")
+
+
 def make_box(name, min_corner, max_corner, usage):
     """UBX_ box collider spanning two corners."""
     size = Vector(max_corner) - Vector(min_corner)
@@ -262,6 +340,7 @@ def make_box(name, min_corner, max_corner, usage):
 
 
 def bounds(objects):
+    bpy.context.view_layer.update()
     corners = [obj.matrix_world @ Vector(c) for obj in objects for c in obj.bound_box]
     return (Vector(min(c[i] for c in corners) for i in range(3)),
             Vector(max(c[i] for c in corners) for i in range(3)))
@@ -299,18 +378,41 @@ def build(entities, addon_dir, name):
     folder, parts, lod1_ratio, usage = MODELS[name]
     clear_scene()
     meshes = []
+    by_entity = {}
     for entity, offset, rotation in parts:
         objects = load_objects(os.path.join(entities, f"{entity}.blend"))
         bake_world(objects, Matrix.Translation(offset) @ Matrix.Rotation(math.radians(rotation), 4, "Z"))
+        by_entity[entity] = objects
         meshes += objects
+    if name in RECOLOUR:
+        spec = RECOLOUR[name]
+        recolour(by_entity[spec["entity"]], by_entity[spec["like"]], spec, os.path.join(os.path.dirname(entities), "textures"))
+    # Bounds with the detached parts, then drop them from the mesh (only if something remains:
+    # the battery items are their own model)
+    low, high = bounds(meshes)
+    detached = [obj for entity, objects in by_entity.items() if entity in DETACHED for obj in objects]
+    boxes = []
+    if detached and len(detached) < len(meshes):
+        # Two colliders: the body, and the battery, which the battery component switches off
+        # while the battery is out (M3TRS_RadioBatteryComponent, geometry "UBX_<name>_battery")
+        rest = [obj for obj in meshes if obj not in detached]
+        boxes.append(make_box(f"UBX_{name}", *bounds(rest), usage))
+        boxes.append(make_box(f"UBX_{name}_battery", *bounds(detached), usage))
+        print(f"[M3TRS] {name} body box {tuple(round(v, 4) for v in bounds(rest)[0])} .. {tuple(round(v, 4) for v in bounds(rest)[1])}, battery box {tuple(round(v, 4) for v in bounds(detached)[0])} .. {tuple(round(v, 4) for v in bounds(detached)[1])}")
+        for obj in detached:
+            meshes.remove(obj)
+            bpy.data.objects.remove(obj, do_unlink=True)
+        for entity, offset, rotation in parts:
+            if entity in DETACHED:
+                # Child entity placement, Enfusion axes (x, z up, y forward) and yaw
+                print(f"[M3TRS] {name}: {entity} detached, child offset (Enfusion) {offset[0]:.4f} {offset[2]:.4f} {offset[1]:.4f}, angles 0 {rotation % 360:g} 0")
     lod0 = join(meshes, f"{name}_LOD0")
     objects = [lod0]
     if lod1_ratio:
         objects.append(make_lod(lod0, f"{name}_LOD1", lod1_ratio))
-    low, high = bounds([lod0])
     if name in DISPLAYS:
         add_display(lod0, DISPLAYS[name])
-    objects.append(make_box(f"UBX_{name}", low, high, usage))
+    objects += boxes or [make_box(f"UBX_{name}", low, high, usage)]
     print(f"[M3TRS] {name} bounds {tuple(round(v, 4) for v in low)} .. {tuple(round(v, 4) for v in high)}")
     export(objects, os.path.join(addon_dir, *folder.split("/"), f"{name}.fbx"))
 

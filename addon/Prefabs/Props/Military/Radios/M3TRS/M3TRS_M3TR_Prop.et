@@ -30,4 +30,17 @@ GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Pro
    coords -0.1361 0.45 0.0187
   }
  }
+ {
+  GenericEntity {
+   ID "5D0D1D1AD561D7D5"
+   components {
+    Hierarchy "{9A64469AA0AE77E3}" {
+    }
+    MeshObject "{574D0E862B8D9315}" {
+     Object "{43FFA361D69EFA38}Assets/Items/Equipment/Radios/M3TRS_M3TR/M3TRS_M3TR_Battery.xob"
+    }
+   }
+   coords 0 0 0
+  }
+ }
 }

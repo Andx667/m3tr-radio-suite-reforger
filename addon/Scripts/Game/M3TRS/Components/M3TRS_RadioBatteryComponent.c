@@ -38,7 +38,7 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 	protected bool m_bEnabled;
 
 	//! Prefab of the battery in the radio, empty if none
-	[RplProp()]
+	[RplProp(onRplName: "UpdateVisuals")]
 	protected string m_sBattery;
 
 	//! Charge of the battery in the radio, 0 to 1
@@ -48,7 +48,13 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 	//! The radio was on when it lost power: it boots when a charged battery goes in (server)
 	protected bool m_bResumeOnPower;
 
+	[Attribute(desc: "Collider of the radio's model around the battery, switched off while the battery is out (e.g. UBX_M3TRS_M3TR_battery). Empty: none")]
+	protected string m_sBatteryCollider;
+
 	protected BaseRadioComponent m_Radio;
+	//! Index of m_sBatteryCollider in the physics (-1 none, -2 not looked up yet) and its layer mask
+	protected int m_iBatteryGeom = -2;
+	protected int m_iBatteryGeomLayer;
 	//! Charge last seen on this machine, to notice the battery running out
 	protected float m_fLastCharge = -1;
 
@@ -66,7 +72,10 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 		super.EOnInit(owner);
 
 		if (!Replication.IsServer())
+		{
+			UpdateVisuals();
 			return;
+		}
 
 		m_bEnabled = M3TRS_Settings.Get().AreBatteriesEnabled();
 		if (!m_sDefaultBattery.IsEmpty())
@@ -74,6 +83,8 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 			m_sBattery = m_sDefaultBattery;
 			m_fCharge = 1;
 		}
+
+		UpdateVisuals();
 
 		m_fLastCharge = m_fCharge;
 
@@ -107,6 +118,59 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 	bool HasBattery()
 	{
 		return !m_sBattery.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Child entities marked as battery model (M3TRS_BatteryVisualComponent) are visible only while
+	//! a battery is in, and so is the battery collider; the models stay hidden while the radio is
+	//! worn or stored
+	void UpdateVisuals()
+	{
+		IEntity owner = GetOwner();
+		if (!owner)
+			return;
+
+		M3TRS_Inventory.SetChildrenVisible(owner, M3TRS_BatteryVisualComponent, HasBattery());
+		UpdateCollider(owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Battery collider on or off with the battery, so a radio without one rests on its body.
+	//! Physics is local, so this runs on every machine (from UpdateVisuals)
+	protected void UpdateCollider(notnull IEntity owner)
+	{
+		if (m_sBatteryCollider.IsEmpty())
+			return;
+
+		Physics physics = owner.GetPhysics();
+		if (!physics)
+			return;
+
+		if (m_iBatteryGeom == -2)
+		{
+			m_iBatteryGeom = physics.GetGeom(m_sBatteryCollider);
+			if (m_iBatteryGeom == -1)
+				Print(string.Format("[M3TRS] %1: no collider %2", owner.GetPrefabData().GetPrefabName(), m_sBatteryCollider), LogLevel.WARNING);
+			else
+				m_iBatteryGeomLayer = physics.GetGeomInteractionLayer(m_iBatteryGeom);
+		}
+
+		if (m_iBatteryGeom < 0)
+			return;
+
+		int layer;
+		if (HasBattery())
+			layer = m_iBatteryGeomLayer;
+
+		if (physics.GetGeomInteractionLayer(m_iBatteryGeom) == layer)
+			return;
+
+		physics.SetGeomInteractionLayer(m_iBatteryGeom, layer);
+
+		// A radio lying in the world may be asleep: wake it, so it drops onto its body. Not when it
+		// is stored, held or worn (a parent), where its physics is off
+		if (!owner.GetParent() && physics.IsDynamic())
+			physics.SetActive(ActiveState.ACTIVE);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -194,6 +258,7 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 		m_sBattery = string.Empty;
 		m_fCharge = 0;
 		Replication.BumpMe();
+		UpdateVisuals();
 		PowerLost();
 
 		IEntity battery = M3TRS_Inventory.SpawnForUser(prefab, user);
@@ -234,6 +299,7 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 		m_sBattery = prefab;
 		m_fCharge = Math.Clamp(charge, 0, 1);
 		Replication.BumpMe();
+		UpdateVisuals();
 
 		if (m_bResumeOnPower && m_fCharge > 0)
 		{

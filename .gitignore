@@ -6,6 +6,7 @@ UserMaps.desc
 
 # enfusion-mcp handler scripts, copied in while Workbench is driven by Claude; never published
 addon/Scripts/WorkbenchGame/EnfusionMCP/
+dev/Scripts/WorkbenchGame/EnfusionMCP/
 
 # Never ignore .meta files: they hold the resource GUIDs.
 
