@@ -30,7 +30,7 @@ Radio, antenna and accessory models and textures: [R&S Military radio](https://s
 
 ## License
 
-[GNU General Public License v3.0](LICENSE), like the Arma 3 mod. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).
+[MIT License](LICENSE), except the models and textures: they are based on ~D-Try~'s model, were modified for this mod and stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [Credits](#credits).
 
 ## Contributing
 
