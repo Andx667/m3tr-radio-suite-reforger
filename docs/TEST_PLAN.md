@@ -126,7 +126,7 @@ The test world has a US and a Soviet equipment box 4 and 6 m east of the spawn p
 
 - [x] The US box offers the three radios, three antenna items and two batteries, once each, next to the vanilla items; the Soviet box offers none of them.
 - [ ] Taking each item out of the US box works: small items into pockets, a manpack into the backpack. The box has no supplies, so the manpacks (50) need some first, or supplies turned off.
-- [ ] The previews of all eight items look right. *Autotest: all eight are recognisable in the inventory screen. The GPS antenna and the MR3000P battery are small in their slots, and the manpacks show their back.*
+- [ ] The previews of all eight items look right. *Autotest: all eight are recognisable in the inventory screen. The manpacks show their front and controls; the GPS antenna and the MR3000P battery fill their slots.*
 - [ ] Conflict: the items show in a US base's equipment box, cost supplies, and a saved loadout with an MR3000P spawns with it.
 - [ ] On a client of a dedicated server the box shows the same items, and you get the one you pick.
 

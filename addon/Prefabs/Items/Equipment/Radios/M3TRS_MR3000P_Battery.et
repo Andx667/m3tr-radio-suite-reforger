@@ -12,6 +12,14 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
      SizeSetupStrategy Manual
      ItemVolume 250
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{946109D7D00920DC}" {
+      CameraPreset Front
+      CameraOrbitAngles -20 155 0
+      CameraDistanceToItem 1
+      FOV 6.5
+     }
+    }
     m_bStackable 0
    }
   }

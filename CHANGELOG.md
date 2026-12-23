@@ -28,3 +28,4 @@
 - Fixed: script error when something other than the radio's own power action (vanilla scripts, other mods) switched a radio on
 - Arsenal: radios, antennas and batteries for the US and every faction with the US radio key; manpacks 50 supplies, the rest free. Added to the factions by script, so it doesn't clash with mods that change the US item catalog
 - M3TR battery: inventory picture from an angle that shows its label, not its plain lid
+- Inventory pictures: the manpacks show their front and controls instead of their back; the GPS antenna and the MR3000P battery are larger in their slots
