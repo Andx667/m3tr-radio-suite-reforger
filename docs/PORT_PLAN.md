@@ -49,6 +49,8 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - Vanilla scripts can be read from `addons/data/data007.pak` (zlib-compressed entries in the `FILE` chunk).
 - Calling `SetPower` inside `m_OnPowerChanged` is a recursive invoke, which throws a script exception: do it a frame later.
 - Switching off a collider (`SetGeomInteractionLayer`) under a resting body doesn't make it fall, even when woken: it keeps its contact until `ChangeSimulationState` takes it out of the simulation and back in.
+- Inventory pictures: `PreviewRenderAttributes` in the item attributes' `CustomAttributes`. With `CameraPreset Front`, our models show their front at a yaw of about 155, and a negative pitch in `CameraOrbitAngles` looks from above; `FOV` and `CameraDistanceToItem` set the size in the slot.
+- The 3D view is itself a top-level widget of the workspace (`RenderTargetWidget`): hiding all widgets to get rid of the HUD freezes the picture.
 
 ## Milestone 1: MR3000P minimal
 
@@ -77,6 +79,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [ ] Test in game: VoN on both channels, aiming at the actions on the ground, how a dropped manpack looks, props in Game Master (vanilla items still listed)
 - [ ] Worn model of the M3TR, rigged to the character; then wearable on the back again (`BaseLoadoutClothComponent`, `m_SlotType SLOT_BACKPACK`)
 - [x] Radios, antennas and batteries in the Arsenal: `M3TRS_InventoryItems.conf`, appended to the faction's item catalog by a modded `SCR_Faction` (autotested: offered once by the US box, not by the Soviet one)
+- [x] Inventory pictures: manpacks from the front with their controls, M3TR battery with its label, GPS antenna and MR3000P battery filling their slots (checked in the inventory screen)
 - [ ] Test the Arsenal: take items out, Conflict (supplies, saved loadouts), a client on a dedicated server
 
 ## Milestone 3: batteries
@@ -98,6 +101,11 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [ ] Menu pages (GPS, LINK, battery) and keys as actions on the keypad; GPS page replaces the hint
 - [ ] M3TR display (MR3000U, MR3000H) on the ground, drawn while a player is close and looking at it
 - [ ] An LCD font (vanilla has none; Roboto Condensed for now)
+
+## Tools and pictures
+
+- [x] Autotest in the dev project (`-m3trsAutotest`), covering the parts of TEST_PLAN.md that need no second player
+- [x] Promo images taken in the running game without editor overlays: `python tools/take_photos.py` (dev project's photo mode, `-m3trsPhotos`)
 
 ## Decisions
 
