@@ -104,23 +104,23 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
     UserActionContext "{5A6C68D89FC6B6F6}" {
      ContextName "knob_channel"
      Position PointInfo "{5A6C68D890CB5EAB}" {
-      Offset -0.0024 0.181 -0.0083
+      Offset -0.05 0.18 -0.0083
      }
-     Radius 0.015
+     Radius 0.045
     }
     UserActionContext "{5A6C68D886CBB1B0}" {
      ContextName "knob_toggle"
      Position PointInfo "{5A6C68D87D3DCDDC}" {
-      Offset 0.0191 0.181 -0.0083
+      Offset 0.05 0.18 -0.0083
      }
-     Radius 0.015
+     Radius 0.045
     }
     UserActionContext "{0729E10F3C197B0A}" {
      ContextName "m3trs_antenna"
      Position PointInfo "{A56E2DDAAEC6BBB1}" {
-      Offset 0.0353 0.195 0.0081
+      Offset 0.0353 0.27 0.0081
      }
-     Radius 0.025
+     Radius 0.04
     }
     UserActionContext "{105CF2C52249857A}" {
      ContextName "m3trs_battery"

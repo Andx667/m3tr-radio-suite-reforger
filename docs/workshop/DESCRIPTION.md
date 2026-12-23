@@ -34,7 +34,7 @@ FEATURES
 HOW TO USE
 1. Take a radio from the US arsenal. The manpacks go inside a backpack.
 2. Talk and change the frequency with the voice menu, like on the vanilla radios.
-3. Look at the antenna socket, the panel or the battery of a radio to use them.
+3. Look at the antenna socket, the panel or the battery of a radio to use them. On the MR3000P: left half of the top for tuning, right half for power and GPS, and the antenna just above the radio.
 
 FOR MISSION MAKERS
 - The radios, antennas and batteries are added to the arsenal of the US and of mod factions with the US radio key. Arsenal boxes with a fixed item list do not have them.

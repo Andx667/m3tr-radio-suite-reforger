@@ -45,6 +45,7 @@ Look at the radio on the ground for the F actions, then pick it up and take it i
 - [ ] Picking up and dropping works; on the ground the radio rests on the surface, not floating or sunk in. *Autotest: inventory in and out works, and a falling radio settles on the ground. Left: the pick-up action itself and a radio dropped by hand.*
 - [ ] Held in hand: size and grip look right; the front (display and keypad) faces you, the antenna points up. *Autotest: front faces you, antenna up. Left: judge size and grip; the thumb covers the display's left edge.*
 - [ ] Actions on the ground: *Turn on*, *Tune* up and down, *Remove antenna*, *Show GPS position*, and with batteries on *Remove battery (100%)*. *Autotest: the actions work when run by script. Left: aiming at them with F.*
+- [ ] Aiming, on the ground and inspected in hand, with and without antenna: tuning (left half of the top), power and GPS (right half) and the antenna (about 9 cm above its connector) are each easy to hit and don't flip to their neighbour; picking up still works from the middle of the body. *Measured by script on the host: each spot is picked over its own area. Left: how it feels by hand.*
 - [x] *Turn on*: the action reads *Turn off (booting)* for 3 seconds, then *Turn off*. The radio transmits only after the boot.
 - [x] *Turn off (booting)* during those 3 seconds cancels the boot: the radio stays off.
 - [x] Tuning: each step changes the frequency by 0.2 MHz; the action names the new frequency. Tuning is refused while off ("Radio is off") and at 25 and 146 MHz ("End of band").
