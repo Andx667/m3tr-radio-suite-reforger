@@ -9,7 +9,7 @@ class M3TRS_RadioBootComponentClass : ScriptComponentClass
 //! Everything happens on the server, which replicates the radio's power and the booting state:
 //! - M3TRS_RadioPowerAction calls TogglePower(): off if on or booting, otherwise it boots.
 //! - Anything else that switches the radio on (scripts, other mods) is caught in OnPowerChanged:
-//!   the radio goes off again and boots.
+//!   the radio goes off again and boots, one frame later.
 //! A radio that spawns switched on doesn't boot.
 class M3TRS_RadioBootComponent : ScriptComponent
 {
@@ -42,6 +42,7 @@ class M3TRS_RadioBootComponent : ScriptComponent
 			m_Radio.m_OnPowerChanged.Remove(OnPowerChanged);
 
 		GetGame().GetCallqueue().Remove(FinishBoot);
+		GetGame().GetCallqueue().Remove(BootAfterSwitchedOn);
 		super.OnDelete(owner);
 	}
 
@@ -151,11 +152,22 @@ class M3TRS_RadioBootComponent : ScriptComponent
 			return;
 		}
 
+		// Not here: switching the power inside its own event is a recursive invoke, which the
+		// engine refuses with a script exception
 		if (m_fBootTime > 0)
-		{
-			SetPower(false);
-			StartBoot();
-		}
+			GetGame().GetCallqueue().CallLater(BootAfterSwitchedOn, 0, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server. Something other than TogglePower switched the radio on: off again, and boot
+	protected void BootAfterSwitchedOn()
+	{
+		// Switched off again in the meantime
+		if (!m_Radio || !m_Radio.IsPowered())
+			return;
+
+		SetPower(false);
+		StartBoot();
 	}
 
 	//------------------------------------------------------------------------------------------------

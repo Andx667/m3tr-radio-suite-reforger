@@ -9,6 +9,10 @@ modded class M3TRS_SettingsFallback
 	//------------------------------------------------------------------------------------------------
 	override M3TRS_Settings Get()
 	{
+		// Autotest run with batteries off (M3TRS_AutoTest)
+		if (System.IsCLIParam("m3trsNoBatteries"))
+			return super.Get();
+
 		SCR_MissionHeader header = SCR_MissionHeader.Cast(MissionHeader.ReadMissionHeader(TEST_MISSION));
 		if (!header)
 			return super.Get();

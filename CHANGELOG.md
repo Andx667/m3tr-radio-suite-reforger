@@ -24,3 +24,5 @@
 - MR3000P live display: its LCD shows frequency, RX/TX, battery and boot/off states on the model while you hold the radio. Fields as the Arma 3 home screen: OWN with the radio's number, CH "M" (manual frequency, as the real radio's manual mode), PWR LO without an antenna, battery blinking below 10%
 - Game Master props: MR3000P, MR3000U, radio handset, speaker microphone, headset, headset stand
 - Mission header settings `m_M3TRS_Settings` (empty placeholder)
+- Fixed: a manpack lying on the ground kept floating after its battery was taken out
+- Fixed: script error when something other than the radio's own power action (vanilla scripts, other mods) switched a radio on

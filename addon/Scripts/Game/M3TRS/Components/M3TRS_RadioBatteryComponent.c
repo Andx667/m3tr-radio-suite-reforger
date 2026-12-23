@@ -104,6 +104,7 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 			m_Radio.m_OnPowerChanged.Remove(OnPowerChanged);
 
 		GetGame().GetCallqueue().Remove(DrainTick);
+		GetGame().GetCallqueue().Remove(SwitchOffWithoutPower);
 		super.OnDelete(owner);
 	}
 
@@ -167,10 +168,15 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 
 		physics.SetGeomInteractionLayer(m_iBatteryGeom, layer);
 
-		// A radio lying in the world may be asleep: wake it, so it drops onto its body. Not when it
-		// is stored, held or worn (a parent), where its physics is off
+		// A radio lying in the world keeps its contact with the ground through the changed collider,
+		// even when woken: take it out of the simulation and back in, so it drops onto its body. Not
+		// when it is stored, held or worn (a parent), where its physics is off
 		if (!owner.GetParent() && physics.IsDynamic())
+		{
+			physics.ChangeSimulationState(SimulationState.NONE);
+			physics.ChangeSimulationState(SimulationState.SIMULATION);
 			physics.SetActive(ActiveState.ACTIVE);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -386,7 +392,15 @@ class M3TRS_RadioBatteryComponent : ScriptComponent
 	//! Server. Nothing switches the radio on without power (scripts, other mods, the VoN menu).
 	protected void OnPowerChanged(bool powered)
 	{
+		// Not inside the power event: that is a recursive invoke, which the engine refuses
 		if (powered && !HasPower())
+			GetGame().GetCallqueue().CallLater(SwitchOffWithoutPower, 0, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SwitchOffWithoutPower()
+	{
+		if (m_Radio && m_Radio.IsPowered() && !HasPower())
 			m_Radio.SetPower(false);
 	}
 
