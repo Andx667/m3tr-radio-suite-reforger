@@ -2,7 +2,7 @@
 
 The R&S M3TR radio family for Arma Reforger, ported from the [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite) for Arma 3 and ACRE2.
 
-> **Status: early port, not released.** The **MR3000P** handheld and the **MR3000U** and **MR3000H** manpacks, running on Reforger's own radio system. Nothing has been tested in game yet.
+> **Status: early port, not released.** The **MR3000P** handheld and the **MR3000U** and **MR3000H** manpacks, running on Reforger's own radio system. The radios' logic passes automated tests in game; voice and multiplayer are untested.
 
 ## Features
 
