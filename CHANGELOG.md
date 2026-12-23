@@ -14,6 +14,7 @@
 - Items taken off a radio (antennas, batteries) go into pockets, vest or backpack, not into hidden slots
 - Attaching an antenna: one action per antenna type you carry, so you choose which one goes on
 - MR3000P held with its front (display, keypad) towards you; action spots on its own knobs (channel: tune, volume: power), antenna connector and battery
+- MR3000P: sits higher in the hand, so the thumb no longer covers the display
 - MR3000P: larger action spots, further apart: tuning on the left half of the radio's top, power and GPS on the right half, the antenna's on the antenna itself
 - MR3000P model: the body beside the battery is black like the battery, not green
 - Taking the battery out removes it from the radio model, putting one in shows it again; the battery's collider switches with it, so a manpack without battery rests on its body instead of floating

@@ -97,7 +97,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 
 - [x] MR3000P: copy of the display faces on LOD0 with a render target material (export script `DISPLAYS`), layout with the Arma 3 home screen fields, `M3TRS_RadioDisplayComponent` drawing it while the local player holds the radio (off, booting, RX/TX, frequency, battery bars blinking below 10%, OWN number from the RplId, CH "M" for manual mode, PWR LO without antenna; SIG NO, SEC NO, SQ OFF because Reforger has no receive state, encryption or tone squelch)
 - [x] Autotest: off, booting and home screens, upright and not mirrored; redraws on tuning, power, boot, TX, battery and antenna; goes away when put away
-- [ ] Test in game: every field readable in hand (the thumb covers the left edge), bars blinking below 10%, printed display shows otherwise
+- [ ] Test in game: every field readable in hand, bars blinking below 10%, printed display shows otherwise
 - [ ] Menu pages (GPS, LINK, battery) and keys as actions on the keypad; GPS page replaces the hint
 - [ ] M3TR display (MR3000U, MR3000H) on the ground, drawn while a player is close and looking at it
 - [ ] An LCD font (vanilla has none; Roboto Condensed for now)
@@ -124,6 +124,7 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - Manpacks are built on `Radio_base.et`, not on the AN/PRC-77's `Radio_Deployable_Base.et`: that one makes the radio a Conflict respawn point.
 - The M3TR antenna gives 2500 m (the vanilla manpacks have 2000 m; the M3TR sends with 10 W). All radios have the same antenna connector, so both antennas fit every radio (decided 2026-12-22): MR3000P 1500 m with its short antenna, 2000 m with the whip; MR3000U/H 2500 m with the whip, 1800 m with the short antenna. Each radio has a model of both antennas on its connector (`M3TRS_AntennaVisualComponent.m_sAntenna`); the fitted one shows.
 - Power and tuning use our own actions (`M3TRS_RadioPowerAction`, `M3TRS_RadioTuneAction`): vanilla's only show while a radio is inspected in the hands, and the manpacks can't be held. Both switch and tune on the server only, which replicates the result.
+- The MR3000P uses the AN/PRC-68's hand pose, moved 5 cm up in the hand (`HandAdditiveTranslation` in its `ItemAnimationAttributes`), so the thumb lies on the keypad, which has no function, not on the display. No own animation needed.
 - The MR3000P's action spots are not on its knobs: those are 2 cm apart, too close to aim at. For a radio on the ground the engine takes the spot whose centre is nearest to where you aim, so the distance between centres counts, not the radius. For an inspected item, overlapping spots hide each other. So the centres are 9 to 10 cm apart and the top ones don't overlap (4 to 4.5 cm radius): tuning on the left edge of the top, power and GPS on the right edge, antenna on the antenna itself, picking up in the middle of the body. Measured in the game on 2026-12-23 by moving the radio under the crosshair.
 - The boot delay runs on the server from the power action, with the booting state replicated; switching off while booting cancels the boot. Power switched on by anything else (scripts, other mods) is caught and boots too.
 - The MR3000H starts at 1.6 MHz, not the real 1.5 MHz, so its 200 kHz steps land on the vanilla frequencies (multiples of 200 kHz).

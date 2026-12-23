@@ -38,6 +38,7 @@ GenericEntity : "{5879D8E9C56E358D}Prefabs/Items/Core/Radio_base.et" {
       }
      }
      AllowInspection 1
+     HandAdditiveTranslation 0 0.05 0
     }
     CustomAttributes {
      PreviewRenderAttributes "{A2E336E92CC0F06F}" {

@@ -43,7 +43,7 @@ Look at the radio on the ground for the F actions, then pick it up and take it i
 
 - [x] Antennas, the GPS antenna and the MR3000P battery fit a uniform pocket; the M3TR battery only fits the vest's buttpack or a backpack.
 - [ ] Picking up and dropping works; on the ground the radio rests on the surface, not floating or sunk in. *Autotest: inventory in and out works, and a falling radio settles on the ground. Left: the pick-up action itself and a radio dropped by hand.*
-- [ ] Held in hand: size and grip look right; the front (display and keypad) faces you, the antenna points up. *Autotest: front faces you, antenna up. Left: judge size and grip; the thumb covers the display's left edge.*
+- [ ] Held in hand: size and grip look right; the front (display and keypad) faces you, the antenna points up. *Autotest: front faces you, antenna up. The thumb leaves the display free standing, crouched and prone, held and inspected (screenshots, 2026-12-23). Left: judge size and grip.*
 - [ ] Actions on the ground: *Turn on*, *Tune* up and down, *Remove antenna*, *Show GPS position*, and with batteries on *Remove battery (100%)*. *Autotest: the actions work when run by script. Left: aiming at them with F.*
 - [ ] Aiming, on the ground and inspected in hand, with and without antenna: tuning (left half of the top), power and GPS (right half) and the antenna (about 9 cm above its connector) are each easy to hit and don't flip to their neighbour; picking up still works from the middle of the body. *Measured by script on the host: each spot is picked over its own area. Left: how it feels by hand.*
 - [x] *Turn on*: the action reads *Turn off (booting)* for 3 seconds, then *Turn off*. The radio transmits only after the boot.
@@ -60,7 +60,7 @@ Hold the radio in hand and look at the display (inspect it if needed).
 
 - [x] Off: the display is dark and blank.
 - [x] Booting: the display is lit and shows `M3TR`.
-- [ ] On: the home screen, upright and not mirrored, every field inside the glass and readable: *Autotest: upright, not mirrored, values right. Left: readability of every field (the thumb covers the left ones).*
+- [ ] On: the home screen, upright and not mirrored, every field inside the glass and readable: *Autotest: upright, not mirrored, values right. Left: readability of every field.*
   `C   RX   OWN:nn` / `CH   FREQUENCY   MHz` / `M  FM   <frequency>` / rule / battery bars, `NO NO OFF 5W` / `BAT SIG SEC SQ PWR`.
 - [x] Tuning updates the frequency within a moment.
 - [x] Transmitting on this radio (radio VoN key) shows `TX`, back to `RX` on release.
@@ -68,7 +68,7 @@ Hold the radio in hand and look at the display (inspect it if needed).
 - [ ] OWN shows the same number every time you take the same radio in hand; the second MR3000P shows another number (not guaranteed: two of 100). *Autotest: same number when taken in hand again. Left: the second radio.*
 - [ ] Putting the radio away or dropping it makes the display copy invisible again: the printed display shows. No leftover image when you take it again. *Autotest: goes away when put away. Left: dropping it, and the look of the printed display.*
 - [ ] No errors in the log while taking it in hand and away a few times. Note the frame rate in hand compared to without. *Autotest: no display errors in the log when taken in hand twice. Left: frame rate.*
-- [ ] Note anything that looks off: font size, field positions, colours of the lit and unlit backlight. *Autotest: the thumb covers the display's left edge.*
+- [ ] Note anything that looks off: font size, field positions, colours of the lit and unlit backlight.
 
 ## 4. Manpacks alone
 
