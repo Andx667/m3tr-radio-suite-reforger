@@ -20,7 +20,7 @@ The test world lives in the dev project `dev/` (*M3TR Radio Suite Dev (do not pu
 
 ## Autotest
 
-`dev/Scripts/Game/M3TRS_Test/M3TRS_AutoTest.c` checks the logic of sections 2 to 6 in about 50 seconds, on the diag game (one run at a time, both use port 2001):
+`dev/Scripts/Game/M3TRS_Test/M3TRS_AutoTest.c` checks the logic of sections 2 to 6 and 8 in about 50 seconds, on the diag game (one run at a time, both use port 2001):
 
 ```powershell
 & "E:\SteamLibrary\steamapps\common\Arma Reforger\ArmaReforgerSteamDiag.exe" -server "Worlds/M3TRS_Test/M3TRS_Test.ent" -gproj "$PWD/dev/dev.gproj" -addonsDir "$PWD/addon,E:/SteamLibrary/steamapps/common/Arma Reforger/addons" -addons 1662F4601C8915EA -window -noThrow -m3trsAutotest
@@ -120,6 +120,16 @@ Start one or two clients with Peer Tool, with Workbench as the server.
 - [ ] Batteries on a dedicated-like setup: transmitting from a client drains faster on the server (the action name's charge for both players).
 - [ ] No script errors on the server or the clients.
 
+## 8. Arsenal
+
+The test world has a US and a Soviet equipment box 4 and 6 m east of the spawn point.
+
+- [x] The US box offers the three radios, three antenna items and two batteries, once each, next to the vanilla items; the Soviet box offers none of them.
+- [ ] Taking each item out of the US box works: small items into pockets, a manpack into the backpack. The box has no supplies, so the manpacks (50) need some first, or supplies turned off.
+- [ ] The previews of all eight items look right. *Autotest: all eight are recognisable in the inventory screen. The GPS antenna and the MR3000P battery are small in their slots, and the manpacks show their back.*
+- [ ] Conflict: the items show in a US base's equipment box, cost supplies, and a saved loadout with an MR3000P spawns with it.
+- [ ] On a client of a dedicated server the box shows the same items, and you get the one you pick.
+
 ## Photo scene (promo screenshots)
 
 `dev/Worlds/M3TRS_Photo/M3TRS_Photo.ent` is an Arland sub-scene with a radio table at 3000, 3000: the M3TR and the MR3000P (on a map) on a US field table, with compass, binoculars and a spare battery, a second M3TR on the ground, chair, ammo and MRE boxes, generator, sandbags and a small tent. Radio fronts face -z, so put the camera south of the table. Double-click `M3TRS_Photo_Table` in the entity list to jump there.
@@ -131,7 +141,7 @@ Start one or two clients with Peer Tool, with Workbench as the server.
 
 ## Results
 
-Autotest 2026-12-23: all checks pass, 112 with batteries on and 11 with batteries off. It found two bugs, both fixed:
+Autotest 2026-12-23: all checks pass, 121 with batteries on and 20 with batteries off. It found two bugs, both fixed:
 
 1. A manpack lying on the ground stayed floating 12 cm up after its battery was taken out: it kept its contact with the ground through the switched-off battery collider. `UpdateCollider` now takes it out of the simulation and back in.
 2. "ScriptInvoker: Recursive call of Invoke!" when anything but our power action switched a radio on: the boot and battery components switched it off inside the power event. They now do it one frame later.

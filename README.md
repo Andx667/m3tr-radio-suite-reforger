@@ -21,7 +21,7 @@ The R&S M3TR radio family for Arma Reforger, ported from the [M3TR Radio Suite](
 - The radio uses the US encryption key, so it talks to US radios (AN/PRC-68, AN/PRC-77) only.
 - The frequency steps by 200 kHz like the vanilla radios. The real radio's 25 kHz steps come with the radio window.
 - The manpacks can't be worn on the back yet, only carried in a backpack (vanilla backpacks take them): a worn model needs the M3TR model rigged to the character first.
-- The working radios aren't in the Arsenal yet.
+- Arsenal: the radios, antennas and batteries are in the arsenal of the US and of mod factions using the US radio key. The manpacks cost 50 supplies like the AN/PRC-77, everything else is free. Arsenal boxes with their own fixed item list (such as the Conflict HQ tent's) don't have them.
 - No dependencies other than the base game.
 
 ## Credits

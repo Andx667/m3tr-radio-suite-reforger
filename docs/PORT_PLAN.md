@@ -76,7 +76,8 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - [x] Autotest: manpack in and out of the backpack, power, tuning, antenna, GPS antenna and boot actions, cancelling the boot; props spawn
 - [ ] Test in game: VoN on both channels, aiming at the actions on the ground, how a dropped manpack looks, props in Game Master (vanilla items still listed)
 - [ ] Worn model of the M3TR, rigged to the character; then wearable on the back again (`BaseLoadoutClothComponent`, `m_SlotType SLOT_BACKPACK`)
-- [ ] Radios in the Arsenal (faction entity catalogs)
+- [x] Radios, antennas and batteries in the Arsenal: `M3TRS_InventoryItems.conf`, appended to the faction's item catalog by a modded `SCR_Faction` (autotested: offered once by the US box, not by the Soviet one)
+- [ ] Test the Arsenal: take items out, Conflict (supplies, saved loadouts), a client on a dedicated server
 
 ## Milestone 3: batteries
 
@@ -103,6 +104,8 @@ Effort: **S** a few hours to a day, **M** a few days, **L** a week or more, **â€
 - The Arma 3 radio window becomes a live display on the model (render target) with keys as interaction actions: Reforger's own way (vanilla ballistic table), no separate window.
 
 - No channels or presets for now (decided 2026-12-22): the frequency is changed directly with the tune actions and the VoN menu. The Arma 3 mod's plan (16 channels 0.5 MHz apart, presets `default` to `default4` from 40 MHz, 8 MHz apart, sides as in ACRE2's Basic Mission Setup) is its own, not the real radio's, and can be the starting point if channels come later.
+
+- Arsenal: only factions with the US radio key get the radios, since they can't talk to others. Costs as the vanilla US radios: MR3000P 0 like the AN/PRC-68, manpacks 50 like the AN/PRC-77; antennas and batteries 0. The batteries are listed with batteries off too, so the catalog is the same on every machine.
 
 - Batteries follow the Arma 3 mod: opt-in, one battery type per radio, taking one out rounds its charge down, a radio that was on boots again when a charged battery goes in. Unlike Arma 3, the life is one scale for all radios instead of hours per radio.
 

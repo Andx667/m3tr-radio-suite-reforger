@@ -279,7 +279,10 @@ class M3TRS_AutoTest
 		{
 			// A second, short run: only what differs without batteries
 			GetGame().GetCallqueue().CallLater(BatteriesOff, 5000, false);
+			end = 30;
 		}
+
+		GetGame().GetCallqueue().CallLater(Arsenals, 2000, false);
 
 		if (!System.IsConsoleApp())
 			GetGame().GetCallqueue().CallLater(PlayerStart, 1000, false);
@@ -359,6 +362,74 @@ class M3TRS_AutoTest
 			if (prop)
 				GetGame().GetCallqueue().CallLater(DeleteProp, 2000, false, prop);
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Section 8: the US arsenal box offers every item once, next to vanilla's; the Soviet one none
+	protected void Arsenals()
+	{
+		array<ResourceName> items = {MR3000P, MR3000U, MR3000H, ANT_P, ANT_M, ANT_GPS, BAT_P, BAT_M};
+		array<ResourceName> us = ArsenalItems("M3TRS_Test_Arsenal_US");
+		array<ResourceName> ussr = ArsenalItems("M3TRS_Test_Arsenal_USSR");
+		Check("8 vanilla items still there", us.Contains("{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et") && us.Contains("{9B6B61BB3FE3DFB0}Prefabs/Items/Equipment/Radios/Radio_ANPRC77.et") && ussr.Count() > 10, "US " + us.Count() + " items, USSR " + ussr.Count());
+
+		SCR_EntityCatalogManagerComponent manager = SCR_EntityCatalogManagerComponent.GetInstance();
+		SCR_Faction faction = SCR_Faction.Cast(GetGame().GetFactionManager().GetFactionByKey("US"));
+		foreach (ResourceName item : items)
+		{
+			int count;
+			foreach (ResourceName offered : us)
+			{
+				if (offered == item)
+					count++;
+			}
+
+			string values = "offered " + count;
+			SCR_EntityCatalogEntry entry = manager.GetEntryWithPrefabFromFactionCatalog(EEntityCatalogType.ITEM, item, faction);
+			bool named;
+			if (entry)
+			{
+				named = !entry.GetEntityName().IsEmpty();
+				SCR_ArsenalItem data = SCR_ArsenalItem.Cast(entry.GetEntityDataOfType(SCR_ArsenalItem));
+				values += ", " + entry.GetEntityName();
+				if (data)
+					values += ", supplies " + data.GetSupplyCost(SCR_EArsenalSupplyCostType.DEFAULT);
+			}
+
+			Check("8 arsenal " + FilePath.StripPath(item), count == 1 && named && !ussr.Contains(item), values);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected array<ResourceName> ArsenalItems(string box)
+	{
+		array<ResourceName> prefabs = {};
+		IEntity entity = GetGame().GetWorld().FindEntityByName(box);
+		if (!entity)
+			return prefabs;
+
+		SCR_ArsenalComponent arsenal = SCR_ArsenalComponent.Cast(entity.FindComponent(SCR_ArsenalComponent));
+		if (arsenal)
+			arsenal.GetAvailablePrefabs(prefabs);
+
+		return prefabs;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Opens the US box as its action does, for a look at the items' previews
+	protected void OpenArsenal()
+	{
+		m_Gadgets.SetGadgetMode(m_Held, EGadgetMode.IN_STORAGE);
+		SCR_InventoryStorageManagerComponent inventory = SCR_InventoryStorageManagerComponent.Cast(Inv(m_Player));
+		inventory.SetStorageToOpen(GetGame().GetWorld().FindEntityByName("M3TRS_Test_Arsenal_US"));
+		inventory.OpenInventory();
+		GetGame().GetCallqueue().CallLater(ArsenalShot, 3000, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ArsenalShot()
+	{
+		Shot("arsenal");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -943,7 +1014,7 @@ class M3TRS_AutoTest
 		}
 
 		GetGame().GetMenuManager().CloseAllMenus();
-		m_Player = Spawn(TESTER, "player", "122 1 140");
+		m_Player = Spawn(TESTER, "player", "125 1 139");
 		controller.SetInitialMainEntity(m_Player);
 		GetGame().GetCallqueue().CallLater(PlayerVon, 5000, false);
 	}
@@ -1112,6 +1183,8 @@ class M3TRS_AutoTest
 	{
 		string own = Display().M3TRS_TestText("Own");
 		Check("3 same OWN number again", own == m_sOwn && Display().M3TRS_TestActive(), own);
+		if (!m_bBatteries)
+			GetGame().GetCallqueue().CallLater(OpenArsenal, 500, false);
 	}
 }
 

@@ -26,3 +26,5 @@
 - Mission header settings `m_M3TRS_Settings` (empty placeholder)
 - Fixed: a manpack lying on the ground kept floating after its battery was taken out
 - Fixed: script error when something other than the radio's own power action (vanilla scripts, other mods) switched a radio on
+- Arsenal: radios, antennas and batteries for the US and every faction with the US radio key; manpacks 50 supplies, the rest free. Added to the factions by script, so it doesn't clash with mods that change the US item catalog
+- M3TR battery: inventory picture from an angle that shows its label, not its plain lid

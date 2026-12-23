@@ -62,3 +62,9 @@ GenericEntity M3TRS_Test_M3TR_Battery_2 : "{FB0368FF6CC1ADE3}Prefabs/Items/Equip
 GenericEntity M3TRS_Test_ANPRC68 : "{73950FBA2D7DB5C5}Prefabs/Items/Equipment/Radios/Radio_ANPRC68.et" {
  coords 126.8 1.1 143
 }
+GenericEntity M3TRS_Test_Arsenal_US : "{0FC1D6E9B592F75D}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/AmmoBoxArsenal_Equipment_US.et" {
+ coords 126 1.0 140
+}
+GenericEntity M3TRS_Test_Arsenal_USSR : "{B728C4AE0E6EB1E8}Prefabs/Props/Military/Arsenal/AmmoBoxes/USSR/AmmoBoxArsenal_Equipment_USSR.et" {
+ coords 128 1.0 140
+}

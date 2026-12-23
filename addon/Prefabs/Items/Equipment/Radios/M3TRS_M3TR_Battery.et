@@ -13,6 +13,14 @@ GenericEntity : "{C95E11C60810F432}Prefabs/Items/Core/Item_Base.et" {
      ItemDimensions 15 15 15
      ItemVolume 1200
     }
+    CustomAttributes {
+     PreviewRenderAttributes "{CFCD32AD703951E4}" {
+      CameraPreset Front
+      CameraOrbitAngles 20 155 0
+      CameraDistanceToItem 1.5
+      FOV 15
+     }
+    }
     m_bStackable 0
    }
   }
